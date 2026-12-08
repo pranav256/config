@@ -121,18 +121,18 @@ def python_dep() -> None:
 
 if __name__ == "__main__":
     user_input = input(
-        "For X11 Themes:1 | For Shell:2 | For Pywal:3 | For Python Deps:4 | For Wayland (Sway):5\n"
+        "For Wayland (Sway - Main):1 | For Shell:2 | For Pywal:3 | For X11 Themes:4 | For Python Deps:5\n"
     ).strip()
 
     if user_input == "1":
-        config_system()
+        config_wayland()
     elif user_input == "2":
         shell()
     elif user_input == "3":
         setup_pywal()
     elif user_input == "4":
-        python_dep()
+        config_system()
     elif user_input == "5":
-        config_wayland()
+        python_dep()
     else:
         print("Please enter correct option")
