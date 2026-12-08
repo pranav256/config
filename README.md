@@ -1,46 +1,58 @@
-## Usage
+# Dotfiles & System Setup
 
-Run `modify_system.py` as `sudo` (system packages, fstab, swap) and `config.py` as your regular user (dotfiles, themes, shell, pywal).
+Personal Linux configuration and bootstrap scripts for **Wayland (Sway)**, **X11 (`bspwm` / `i3`)**, and **Pywal**, tailored across three distribution branches.
 
-Branches:
-- `artix-linux` (default)
-- `arch-linux`
-- `void-linux`
+## Branches
 
-# Themes
+| Branch | Distro | Init System | Package Manager |
+|---|---|---|---|
+| `artix-linux` *(default)* | Artix Linux | `runit` | `pacman` + `yay` + Chaotic-AUR |
+| `arch-linux` | Arch Linux | `systemd` | `pacman` + `yay` |
+| `void-linux` | Void Linux | `runit` | `xbps` |
 
-## Nord
+---
 
-- Wallpaper: https://github.com/midnitefox/Nord-Theme-Ports-and-Assets
-- GTK: https://github.com/EliverLara/Nordic
-- Icons: https://www.gnome-look.org/p/1360398/
+## Quick Start
 
-## Gruvbox
+1. **System packages, services, `greetd`, `zram`, & `fstab`** *(run as `root` / `sudo`)*:
+   ```bash
+   sudo python3 modify_system.py
+   ```
+   - `1`: Install packages, configure `greetd` (`tuigreet` + `sway`), and enable system services
+   - `2`: Configure `/etc/fstab` mount points
+   - `3`: Create a 4 GB swapfile *(optional when using `zram`)*
+   - `4`: Run all of the above
 
-- Wallpaper: https://gitlab.com/exorcist365/wallpapers/
-- GTK: https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme
-- Icons: https://www.gnome-look.org/p/1681460
+2. **User dotfiles, themes, shell & AUR** *(run as your regular user)*:
+   ```bash
+   python3 config.py
+   ```
+   - `1`: Install X11 theme (`bspwm` / `i3` / `polybar` / `alacritty` / `rofi`)
+   - `2`: Configure shell (`zsh` with Oh My Zsh + plugins, or `fish`)
+   - `3`: Set up `pywal` dynamic theming + `fastfetch` + Brave/Alacritty theme generators
+   - `4`: Install `yay` and AUR packages *(Artix / Arch)*
+   - `5`: Install Wayland (`sway`, `waybar`, `mako`, `foot`, `wofi`, `rofi`, `lf`, `custom_scripts`, `walls`)
 
-## Dracula
+---
 
-- Wallpaper: https://github.com/dracula/wallpaper/
-- GTK: https://github.com/dracula/gtk
-- Icons: https://github.com/dracula/gtk/files/5214870/Dracula.zip
+## Wayland Stack
 
-## Catppuccin
+- **Compositor**: `sway` (`swaybg`, `swayidle`, `swaylock`, `xdg-desktop-portal-wlr`)
+- **Bar & Notifications**: `waybar`, `mako`
+- **Terminal & Launcher**: `foot` (`foot --server` / `footclient`), `rofi`, `wofi`, `rofimoji`
+- **Audio & Brightness**: `pipewire`, `pamixer`, `wiremix`, `brightnessctl`
+- **Utilities**: `satty` (screenshots), `wl-clipboard`, `wlsunset`, `nwg-look`, `btop`, `fastfetch`, `lf`
 
-- Wallpaper: https://github.com/catppuccin/wallpapers
-- GTK: https://github.com/catppuccin/gtk
-- Icons: https://www.xfce-look.org/p/1715570/
+---
 
-## Rose Pine
+## X11 Themes
 
-- Wallpaper: https://github.com/rose-pine/wallpapers
-- GTK: https://github.com/rose-pine/gtk
-- Icons: https://github.com/rose-pine/gtk
-
-## Ayu
-
-- Wallpaper: https://github.com/catppuccin/wallpapers
-- GTK: https://github.com/mrbrownstone07/Mayu_dark_gtk_theme
-- Icons: https://github.com/dracula/gtk/files/5214870/Dracula.zip
+| Theme | Wallpaper | GTK | Icons |
+|---|---|---|---|
+| **Nord** | [Nord-Theme-Ports-and-Assets](https://github.com/midnitefox/Nord-Theme-Ports-and-Assets) | [Nordic](https://github.com/EliverLara/Nordic) | [gnome-look](https://www.gnome-look.org/p/1360398/) |
+| **Gruvbox** | [exorcist365/wallpapers](https://gitlab.com/exorcist365/wallpapers/) | [Gruvbox-GTK-Theme](https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme) | [gnome-look](https://www.gnome-look.org/p/1681460) |
+| **Dracula** | [dracula/wallpaper](https://github.com/dracula/wallpaper/) | [dracula/gtk](https://github.com/dracula/gtk) | [Dracula.zip](https://github.com/dracula/gtk/files/5214870/Dracula.zip) |
+| **Catppuccin** | [catppuccin/wallpapers](https://github.com/catppuccin/wallpapers) | [catppuccin/gtk](https://github.com/catppuccin/gtk) | [xfce-look](https://www.xfce-look.org/p/1715570/) |
+| **Rose Pine** | [rose-pine/wallpapers](https://github.com/rose-pine/wallpapers) | [rose-pine/gtk](https://github.com/rose-pine/gtk) | [rose-pine/gtk](https://github.com/rose-pine/gtk) |
+| **Ayu** | [catppuccin/wallpapers](https://github.com/catppuccin/wallpapers) | [Mayu_dark_gtk_theme](https://github.com/mrbrownstone07/Mayu_dark_gtk_theme) | [Dracula.zip](https://github.com/dracula/gtk/files/5214870/Dracula.zip) |
+| **Black & White (`bw`)** | — | — | — |
