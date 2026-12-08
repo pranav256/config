@@ -51,7 +51,6 @@ def config_wayland() -> None:
 
     run(f"cp -r global/fonts/* {home}/.local/share/fonts/")
     run(f"cp -r wayland/* {home}/.config/")
-    run(f"cp -r global/nvim {home}/.config/")
     run(f"cp -r global/btop {home}/.config/")
     print("Wayland (Sway) config done")
 
@@ -80,7 +79,6 @@ def config_system() -> None:
     run(f"cp -r global/bspwm {home}/.config/")
     run(f"cp -r global/flameshot {home}/.config/")
     run(f"cp -r global/i3 {home}/.config/")
-    run(f"cp -r global/nvim {home}/.config/")
     run(f"cp -r global/btop {home}/.config/")
     run(f"cp -r themes/{theme}/* {home}/.config/")
 
