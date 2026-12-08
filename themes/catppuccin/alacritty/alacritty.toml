@@ -1,0 +1,58 @@
+# Catppuccin!
+[cursor.style]
+shape = "Beam"
+
+[font]
+size = 11
+
+[font.normal]
+family = "JetBrains Mono"
+style = "Regular"
+
+[font.bold]
+family = "JetBrains Mono"
+style = "Bold"
+
+[font.italic]
+family = "JetBrains Mono"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrains Mono"
+style = "Bold Italic"
+
+[colors.primary]
+background = "#1E1D2F"
+foreground = "#D9E0EE"
+
+[colors.cursor]
+text = "#1E1D2F"
+cursor = "#F5E0DC"
+
+[colors.normal]
+black = "#6E6C7E"
+red = "#F28FAD"
+green = "#ABE9B3"
+yellow = "#FAE3B0"
+blue = "#96CDFB"
+magenta = "#F5C2E7"
+cyan = "#89DCEB"
+white = "#D9E0EE"
+
+[colors.bright]
+black = "#988BA2"
+red = "#F28FAD"
+green = "#ABE9B3"
+yellow = "#FAE3B0"
+blue = "#96CDFB"
+magenta = "#F5C2E7"
+cyan = "#89DCEB"
+white = "#D9E0EE"
+
+[[colors.indexed_colors]]
+index = 16
+color = "#F8BD96"
+
+[[colors.indexed_colors]]
+index = 17
+color = "#F5E0DC"
