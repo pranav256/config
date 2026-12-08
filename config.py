@@ -32,9 +32,20 @@ def setup_pywal() -> None:
         run(f"python3 {home}/.config/custom-scripts/download_wallpaper.py -s {subreddits}")
 
 
+def config_wayland() -> None:
+    home = os.path.expanduser("~")
+    os.makedirs(f"{home}/.local/share/fonts", exist_ok=True)
+    os.makedirs(f"{home}/.config", exist_ok=True)
+
+    run(f"cp -r global/fonts/* {home}/.local/share/fonts/")
+    run(f"cp -r wayland/* {home}/.config/")
+    run(f"cp -r global/btop {home}/.config/")
+    print("Wayland (Sway) config done")
+
+
 def config_system() -> None:
     theme_input = input(
-        "For Catppuccin:1 | For Gruvbox:2 | For Nord:3 | For Rose Pine:4 | For Dracula:5 | For Ayu:6 | Default is Ayu\n"
+        "For Catppuccin:1 | For Gruvbox:2 | For Nord:3 | For Rose Pine:4 | For Dracula:5 | For Ayu:6 | For Black & White:7 | Default is Ayu\n"
     ).strip()
     themes = {
         "1": "catppuccin",
@@ -43,6 +54,7 @@ def config_system() -> None:
         "4": "rose_pine",
         "5": "dracula",
         "6": "ayu",
+        "7": "bw",
     }
     theme = themes.get(theme_input, "ayu")
 
@@ -55,6 +67,7 @@ def config_system() -> None:
     run(f"cp -r global/bspwm {home}/.config/")
     run(f"cp -r global/flameshot {home}/.config/")
     run(f"cp -r global/i3 {home}/.config/")
+    run(f"cp -r global/btop {home}/.config/")
     run(f"cp -r themes/{theme}/* {home}/.config/")
 
     rasi_path = f"themes/{theme}/{theme}.rasi"
@@ -108,7 +121,7 @@ def python_dep() -> None:
 
 if __name__ == "__main__":
     user_input = input(
-        "For config:1 | For shell:2 | For Pywal:3 | For Python Deps:4\n"
+        "For X11 Themes:1 | For Shell:2 | For Pywal:3 | For Python Deps:4 | For Wayland (Sway):5\n"
     ).strip()
 
     if user_input == "1":
@@ -119,5 +132,7 @@ if __name__ == "__main__":
         setup_pywal()
     elif user_input == "4":
         python_dep()
+    elif user_input == "5":
+        config_wayland()
     else:
         print("Please enter correct option")

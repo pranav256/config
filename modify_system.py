@@ -17,7 +17,7 @@ def install() -> None:
         "bluez cronie NetworkManager greetd tuigreet zramen tlp base-devel git "
         # Wayland / Sway + X11 fallback
         "sway swaybg swayidle swaylock Waybar mako wofi rofi grim slurp "
-        "wl-clipboard wlsunset xdg-desktop-portal-wlr nwg-look brightnessctl "
+        "wl-clipboard wlsunset xdg-desktop-portal-wlr nwg-look brightnessctl foot "
         "alacritty bspwm polybar sxhkd feh flameshot xrdb xbacklight dunst "
         # Audio (PipeWire)
         "pipewire alsa-pipewire pamixer "
@@ -32,12 +32,26 @@ def install() -> None:
         "noto-fonts-ttf noto-fonts-emoji nerd-fonts-ttf"
     )
 
+    configure_greetd()
     for svc in ("acpid", "bluetoothd", "cronie", "dbus", "greetd", "NetworkManager", "zramen"):
         sv_path = f"/etc/sv/{svc}"
         if os.path.exists(sv_path):
             run(f"ln -sf {sv_path} /var/service/")
 
     print("Programs done")
+
+
+def configure_greetd() -> None:
+    os.makedirs("/etc/greetd", exist_ok=True)
+    with open("/etc/greetd/config.toml", "w") as f:
+        f.write(
+            '[terminal]\n'
+            'vt = 2\n\n'
+            '[default_session]\n'
+            'command = "tuigreet --time --remember --cmd \'dbus-run-session sway\'"\n'
+            'user = "greeter"\n'
+        )
+    print("greetd configured")
 
 
 def edit_fstab() -> None:
@@ -63,7 +77,9 @@ def edit_fstab() -> None:
 
 
 if __name__ == "__main__":
-    user_input = input("For Installing:1 | For Edit fstab:2 | For Everything:3\n").strip()
+    user_input = input(
+        "For Installing:1 | For Edit fstab:2 | For Everything:3 | For greetd:4\n"
+    ).strip()
 
     if user_input == "1":
         install()
@@ -72,5 +88,7 @@ if __name__ == "__main__":
     elif user_input == "3":
         install()
         edit_fstab()
+    elif user_input == "4":
+        configure_greetd()
     else:
         print("Wrong input")
