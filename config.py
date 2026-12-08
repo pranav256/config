@@ -129,19 +129,19 @@ def shell() -> None:
 
 if __name__ == "__main__":
     user_input = input(
-        "For X11 Themes:1 | For Shell:2 | For Pywal:3 | For Yay/AUR:4 | For Wayland (Sway):5\n"
+        "For Wayland (Sway - Main):1 | For Shell:2 | For Pywal:3 | For X11 Themes:4 | For Yay/AUR:5\n"
     ).strip()
 
     if user_input == "1":
-        config_system()
+        config_wayland()
     elif user_input == "2":
         shell()
     elif user_input == "3":
         setup_pywal()
     elif user_input == "4":
+        config_system()
+    elif user_input == "5":
         install_yay()
         aur_packages()
-    elif user_input == "5":
-        config_wayland()
     else:
         print("Please enter correct option")

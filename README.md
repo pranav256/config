@@ -1,6 +1,6 @@
 # Dotfiles & System Setup
 
-Personal Linux configuration and bootstrap scripts for **Wayland (Sway)**, **X11 (`bspwm` / `i3`)**, and **Pywal**, tailored across three distribution branches.
+Lightweight **Wayland (Sway - Tokyo Night)** main desktop setup inspired by [Syndrizzle/hotfiles](https://github.com/Syndrizzle/hotfiles), tuned for **low idle RAM** alongside fallback **X11 (`bspwm` / `i3`)** and **Pywal** setups across three distribution branches.
 
 ## Branches
 
@@ -20,28 +20,28 @@ Personal Linux configuration and bootstrap scripts for **Wayland (Sway)**, **X11
    ```
    - `1`: Install packages, configure `greetd` (`tuigreet` + `sway`), and enable system services
    - `2`: Configure `/etc/fstab` mount points
-   - `3`: Create a 4 GB swapfile *(optional when using `zram`)*
+   - `3`: Create a 4 GB swapfile *(optional when using `zramen` / `zram-generator`)*
    - `4`: Run all of the above
 
 2. **User dotfiles, themes, shell & AUR** *(run as your regular user)*:
    ```bash
    python3 config.py
    ```
-   - `1`: Install X11 theme (`bspwm` / `i3` / `polybar` / `alacritty` / `rofi`)
+   - `1`: **Wayland (Sway - Tokyo Night, Main)** (`sway`, `waybar`, `mako`, `foot`, `wofi`, `rofi`, `lf`, `custom_scripts`, `walls`, `btop`)
    - `2`: Configure shell (`zsh` with Oh My Zsh + plugins, or `fish`)
    - `3`: Set up `pywal` dynamic theming + `fastfetch` + Brave/Alacritty theme generators
-   - `4`: Install `yay` and AUR packages *(Artix / Arch)*
-   - `5`: Install Wayland (`sway`, `waybar`, `mako`, `foot`, `wofi`, `rofi`, `lf`, `custom_scripts`, `walls`)
+   - `4`: Install X11 themes (`bspwm` / `i3` / `polybar` / `alacritty` / `rofi`)
+   - `5`: Install `yay` and AUR packages *(Artix / Arch)* or Python deps *(Void)*
 
 ---
 
-## Wayland Stack
+## Wayland Main Stack (Tokyo Night & Low Idle RAM)
 
 - **Compositor**: `sway` (`swaybg`, `swayidle`, `swaylock`, `xdg-desktop-portal-wlr`)
-- **Bar & Notifications**: `waybar`, `mako`
-- **Terminal & Launcher**: `foot` (`foot --server` / `footclient`), `rofi`, `wofi`, `rofimoji`
-- **Audio & Brightness**: `pipewire`, `pamixer`, `wiremix`, `brightnessctl`
-- **Utilities**: `satty` (screenshots), `wl-clipboard`, `wlsunset`, `nwg-look`, `btop`, `fastfetch`, `lf`
+- **Bar & Notifications**: `waybar` (floating Tokyo Night pills, tuned 3–30s polling intervals), `mako`
+- **Terminal & Launcher**: `foot --server` + `footclient` (5,000-line scrollback), `rofi`, `wofi`, `rofimoji`
+- **Audio & Brightness**: `pipewire`, `pamixer`, `wiremix` (TUI), `brightnessctl`
+- **Utilities**: `satty` (screenshots), `wl-clipboard`, `wlsunset`, `nwg-look`, `btop`, `fastfetch`, `lf`, `zramen`
 
 ---
 
