@@ -38,7 +38,10 @@ def install_yay() -> None:
 
 
 def aur_packages() -> None:
-    run("yay -S --needed brave-bin visual-studio-code-bin mongodb-bin mongodb-compass mongosh-bin")
+    run(
+        "yay -S --needed brave-bin zed-bin universal-android-debloater-bin "
+        "eww-git visual-studio-code-bin"
+    )
 
 
 def config_system() -> None:

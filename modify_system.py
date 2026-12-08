@@ -9,11 +9,29 @@ def run(cmd: str) -> int:
 # Programs
 def install() -> None:
     run(
-        "pacman -Syu --needed neovim fish pavucontrol python-pywal alacritty "
-        "pulseaudio pulseaudio-bluetooth blueman bluez bluez-utils feh flameshot "
-        "gvfs-mtp btop mtpfs nemo nodejs npm noto-fonts-emoji noto-fonts "
-        "tlp unrar unzip mpv git base-devel"
+        "pacman -Syu --needed "
+        # Systemd services & system
+        "acpid alsa-utils bluez bluez-utils cronie greetd greetd-tuigreet "
+        "networkmanager zram-generator tlp base-devel git "
+        # Wayland / Sway + X11 fallback
+        "sway swaybg swayidle swaylock waybar mako wofi rofi satty wl-clipboard "
+        "wlsunset xdg-desktop-portal-wlr nwg-look brightnessctl "
+        "alacritty bspwm polybar sxhkd feh flameshot "
+        # Audio (PipeWire)
+        "pipewire-pulse pipewire-alsa pipewire-jack pamixer wiremix "
+        # Shell & CLI tools
+        "fish neovim tmux btop fastfetch bat eza fd ripgrep lazygit fzf uv "
+        "trash-cli jq tree-sitter-cli python-pip python-pywal "
+        # Apps & utilities
+        "firefox telegram-desktop pcmanfm mpv blueman gvfs-mtp "
+        "mtpfs simple-mtpfs lxappearance unrar unzip 7zip nodejs npm qbittorrent "
+        "ffmpeg ffmpegthumbnailer "
+        # Fonts
+        "noto-fonts noto-fonts-emoji ttf-jetbrains-mono ttf-jetbrains-mono-nerd "
+        "ttf-iosevkaterm-nerd ttf-font-awesome ttf-liberation ttf-montserrat"
     )
+
+    run("systemctl enable acpid bluetooth cronie greetd NetworkManager")
     print("Programs done")
 
 
@@ -38,7 +56,7 @@ def edit_fstab() -> None:
     print("fstab done")
 
 
-# Swap memory
+# Swap memory (optional if not using zram-generator)
 def create_swap() -> None:
     run("swapon -s")
     run("swapoff -a")
