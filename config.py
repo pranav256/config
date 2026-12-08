@@ -33,14 +33,31 @@ def setup_pywal() -> None:
 
 
 def config_wayland() -> None:
+    theme_input = input(
+        "For Tokyo Night:1 | For Gruvbox:2 | Default is Tokyo Night\n"
+    ).strip()
+    themes = {
+        "1": "tokyo_night",
+        "2": "gruvbox",
+    }
+    theme = themes.get(theme_input, "tokyo_night")
+
     home = os.path.expanduser("~")
     os.makedirs(f"{home}/.local/share/fonts", exist_ok=True)
     os.makedirs(f"{home}/.config", exist_ok=True)
+    os.makedirs(f"{home}/.cache", exist_ok=True)
 
     run(f"cp -r global/fonts/* {home}/.local/share/fonts/")
-    run(f"cp -r wayland/* {home}/.config/")
+    for sub in ("sway", "waybar", "mako", "foot", "rofi", "wofi", "walls", "custom_scripts", "lf"):
+        run(f"cp -r wayland/{sub} {home}/.config/")
+    run(f"cp -r wayland/themes/{theme}/* {home}/.config/")
     run(f"cp -r global/btop {home}/.config/")
-    print("Wayland (Sway) config done")
+
+    wall_file = f"{home}/.config/walls/{'wall.png' if theme == 'gruvbox' else 'tokyo.png'}"
+    with open(f"{home}/.cache/wall.txt", "w") as f:
+        f.write(wall_file)
+
+    print(f"Wayland (Sway - {theme}) config done")
 
 
 def config_system() -> None:
