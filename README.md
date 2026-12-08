@@ -27,7 +27,7 @@ Lightweight **Wayland (Sway - Tokyo Night)** main desktop setup inspired by [Syn
    ```bash
    python3 config.py
    ```
-   - `1`: **Wayland (Sway - Tokyo Night, Main)** (`sway`, `waybar`, `mako`, `foot`, `wofi`, `rofi`, `lf`, `custom_scripts`, `walls`, `btop`)
+   - `1`: **Wayland (Sway - Main)** — choose **Tokyo Night** (`1`, default) or **Gruvbox** (`2`) (`sway`, `waybar`, `mako`, `foot`, `wofi`, `rofi`, `lf`, `custom_scripts`, `walls`, `btop`)
    - `2`: Configure shell (`zsh` with Oh My Zsh + plugins, or `fish`)
    - `3`: Set up `pywal` dynamic theming + `fastfetch` + Brave/Alacritty theme generators
    - `4`: Install X11 themes (`bspwm` / `i3` / `polybar` / `alacritty` / `rofi`)
