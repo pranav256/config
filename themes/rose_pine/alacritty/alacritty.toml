@@ -1,0 +1,65 @@
+[cursor.style]
+shape = "Beam"
+
+[font]
+size = 11
+
+[font.normal]
+family = "JetBrains Mono"
+style = "Regular"
+
+[font.bold]
+family = "JetBrains Mono"
+style = "Bold"
+
+[font.italic]
+family = "JetBrains Mono"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrains Mono"
+style = "Bold Italic"
+
+[colors.primary]
+background = "#191724"
+foreground = "#e0def4"
+
+[colors.cursor]
+text = "#191724"
+cursor = "#796268"
+
+[colors.vi_mode_cursor]
+text = "#191724"
+cursor = "#796268"
+
+[colors.selection]
+text = "CellForeground"
+background = "#2A2738"
+
+[colors.normal]
+black = "#6e6a86"
+red = "#eb6f92"
+green = "#9ccfd8"
+yellow = "#f6c177"
+blue = "#31748f"
+magenta = "#c4a7e7"
+cyan = "#ebbcba"
+white = "#e0def4"
+
+[colors.bright]
+black = "#6e6a86"
+red = "#eb6f92"
+green = "#9ccfd8"
+yellow = "#f6c177"
+blue = "#31748f"
+magenta = "#c4a7e7"
+cyan = "#ebbcba"
+white = "#e0def4"
+
+[colors.hints.start]
+foreground = "#6e6a86"
+background = "#26233a"
+
+[colors.hints.end]
+foreground = "#555169"
+background = "#26233a"
