@@ -15,7 +15,7 @@ def install() -> None:
         "networkmanager zram-generator tlp base-devel git "
         # Wayland / Sway + X11 fallback
         "sway swaybg swayidle swaylock waybar mako wofi rofi satty wl-clipboard "
-        "wlsunset xdg-desktop-portal-wlr nwg-look brightnessctl "
+        "wlsunset xdg-desktop-portal-wlr nwg-look brightnessctl foot "
         "alacritty bspwm polybar sxhkd feh flameshot "
         # Audio (PipeWire)
         "pipewire-pulse pipewire-alsa pipewire-jack pamixer wiremix "
@@ -31,8 +31,32 @@ def install() -> None:
         "ttf-iosevkaterm-nerd ttf-font-awesome ttf-liberation ttf-montserrat"
     )
 
+    configure_greetd()
+    configure_zram()
     run("systemctl enable acpid bluetooth cronie greetd NetworkManager")
     print("Programs done")
+
+
+def configure_greetd() -> None:
+    os.makedirs("/etc/greetd", exist_ok=True)
+    with open("/etc/greetd/config.toml", "w") as f:
+        f.write(
+            '[terminal]\n'
+            'vt = 2\n\n'
+            '[default_session]\n'
+            'command = "tuigreet --time --remember --cmd \'dbus-run-session sway\'"\n'
+            'user = "greeter"\n'
+        )
+    print("greetd configured")
+
+
+def configure_zram() -> None:
+    os.makedirs("/etc/systemd", exist_ok=True)
+    with open("/etc/systemd/zram-generator.conf", "w") as f:
+        f.write("[zram0]\nzram-size = ram / 2\ncompression-algorithm = zstd\n")
+    run("systemctl daemon-reload")
+    run("systemctl start systemd-zram-setup@zram0.service")
+    print("zram configured")
 
 
 def edit_fstab() -> None:
@@ -76,7 +100,7 @@ def create_swap() -> None:
 
 if __name__ == "__main__":
     user_input = input(
-        "For Installing:1 | For Edit fstab:2 | For Create Swap:3 | For Everything:4\n"
+        "For Installing:1 | For Edit fstab:2 | For Create Swap:3 | For Everything:4 | For greetd:5 | For zram:6\n"
     ).strip()
 
     if user_input == "1":
@@ -89,5 +113,9 @@ if __name__ == "__main__":
         install()
         edit_fstab()
         create_swap()
+    elif user_input == "5":
+        configure_greetd()
+    elif user_input == "6":
+        configure_zram()
     else:
         print("Wrong input")
