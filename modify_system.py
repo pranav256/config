@@ -11,13 +11,32 @@ def install() -> None:
     os.makedirs("/etc/xbps.d", exist_ok=True)
     run("cp -r xbps.d/* /etc/xbps.d/")
     run(
-        "xbps-install -Syu xrdb xbacklight dunst polkit-devel polkit-elogind elogind "
-        "lxappearance python3-pip libreoffice-calc xbps torbrowser-launcher neovim "
-        "bspwm polybar sxhkd rofi fish-shell pavucontrol pywal alacritty firefox "
-        "pulseaudio blueman feh flameshot gvfs-mtp btop mtpfs nemo nodejs "
-        "noto-fonts-emoji unzip mpv git base-devel"
+        "xbps-install -Syu "
+        # Runit services & system
+        "xbps elogind dbus-elogind polkit-devel polkit-elogind acpid alsa-utils "
+        "bluez cronie NetworkManager greetd tuigreet zramen tlp base-devel git "
+        # Wayland / Sway + X11 fallback
+        "sway swaybg swayidle swaylock Waybar mako wofi rofi grim slurp "
+        "wl-clipboard wlsunset xdg-desktop-portal-wlr nwg-look brightnessctl "
+        "alacritty bspwm polybar sxhkd feh flameshot xrdb xbacklight dunst "
+        # Audio (PipeWire)
+        "pipewire alsa-pipewire pamixer "
+        # Shell & CLI tools
+        "fish-shell neovim tmux btop bat eza fd ripgrep lazygit fzf uv "
+        "jq tree-sitter python3-pip pywal "
+        # Apps & utilities
+        "firefox telegram-desktop pcmanfm mpv blueman gvfs-mtp mtpfs "
+        "simple-mtpfs lxappearance unzip 7zip nodejs libreoffice-calc "
+        "torbrowser-launcher qbittorrent ffmpeg ffmpegthumbnailer "
+        # Fonts
+        "noto-fonts-ttf noto-fonts-emoji nerd-fonts-ttf"
     )
-    run("ln -sf /etc/sv/bluetoothd /var/service/")
+
+    for svc in ("acpid", "bluetoothd", "cronie", "dbus", "greetd", "NetworkManager", "zramen"):
+        sv_path = f"/etc/sv/{svc}"
+        if os.path.exists(sv_path):
+            run(f"ln -sf {sv_path} /var/service/")
+
     print("Programs done")
 
 

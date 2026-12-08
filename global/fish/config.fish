@@ -15,7 +15,7 @@ function cdjp
 end
 
 function rop
-    sudo pacman -Rns $(pacman -Qtdq)
+    sudo xbps-remove -Oo
 end
 
 function server
@@ -23,11 +23,11 @@ function server
 end
 
 function startmongo
-    systemctl start --now mongodb
+    sudo sv start mongodb
 end
 
 function open
-    xdg-open
+    xdg-open $argv
 end
 
 function cnat
