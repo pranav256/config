@@ -12,12 +12,34 @@ def install() -> None:
     run("pacman -S --needed artix-archlinux-support")
     run("pacman-key --populate archlinux")
     run(
-        "pacman -Syu --needed ffmpeg ffmpeg4.4 xf86-input-synaptics torbrowser-launcher "
-        "xorg-xbacklight lxappearance fzf telegram-desktop firefox neovim fish pavucontrol "
-        "python-pywal alacritty pulseaudio pulseaudio-bluetooth blueman bluez bluez-utils "
-        "feh flameshot gvfs-mtp btop mtpfs nemo nodejs npm noto-fonts-emoji noto-fonts "
-        "tlp unrar unzip mpv git base-devel"
+        "pacman -Syu --needed "
+        # Runit services & system
+        "acpid-runit alsa-utils-runit bluez-runit cronie-runit elogind-runit "
+        "greetd greetd-runit greetd-tuigreet networkmanager-runit zramen zramen-runit "
+        "tlp base-devel git "
+        # Wayland / Sway + X11 fallback
+        "sway swaybg swayidle swaylock waybar mako wofi rofi satty wl-clipboard "
+        "wlsunset xdg-desktop-portal-wlr nwg-look brightnessctl "
+        "alacritty bspwm polybar sxhkd feh flameshot "
+        # Audio (PipeWire)
+        "pipewire-pulse pipewire-alsa pipewire-jack pamixer wiremix "
+        # Shell & CLI tools
+        "fish neovim tmux btop fastfetch bat eza fd ripgrep lazygit fzf uv "
+        "trash-cli jq tree-sitter-cli python-pip python-pywal "
+        # Apps & utilities
+        "firefox telegram-desktop pcmanfm mpv blueman bluez-utils gvfs-mtp "
+        "mtpfs simple-mtpfs lxappearance unrar unzip 7zip nodejs npm qbittorrent "
+        "ffmpeg ffmpegthumbnailer "
+        # Fonts
+        "noto-fonts noto-fonts-emoji ttf-jetbrains-mono ttf-jetbrains-mono-nerd "
+        "ttf-iosevkaterm-nerd ttf-font-awesome ttf-liberation ttf-montserrat"
     )
+
+    for svc in ("acpid", "bluetoothd", "cronie", "greetd", "NetworkManager", "zramen"):
+        sv_path = f"/etc/runit/sv/{svc}"
+        if os.path.exists(sv_path):
+            run(f"ln -sf {sv_path} /run/runit/service/")
+
     print("Programs done")
 
 
@@ -41,7 +63,7 @@ def edit_fstab() -> None:
     print("fstab done")
 
 
-# Swap memory
+# Swap memory (optional if not using zramen)
 def create_swap() -> None:
     run("swapon -s")
     run("swapoff -a")
