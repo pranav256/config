@@ -44,6 +44,18 @@ def aur_packages() -> None:
     )
 
 
+def config_wayland() -> None:
+    home = os.path.expanduser("~")
+    os.makedirs(f"{home}/.local/share/fonts", exist_ok=True)
+    os.makedirs(f"{home}/.config", exist_ok=True)
+
+    run(f"cp -r global/fonts/* {home}/.local/share/fonts/")
+    run(f"cp -r wayland/* {home}/.config/")
+    run(f"cp -r global/nvim {home}/.config/")
+    run(f"cp -r global/btop {home}/.config/")
+    print("Wayland (Sway) config done")
+
+
 def config_system() -> None:
     theme_input = input(
         "For Catppuccin:1 | For Gruvbox:2 | For Nord:3 | For Rose Pine:4 | For Dracula:5 | For Ayu:6 | For Black & White:7 | Default is Ayu\n"
@@ -68,6 +80,8 @@ def config_system() -> None:
     run(f"cp -r global/bspwm {home}/.config/")
     run(f"cp -r global/flameshot {home}/.config/")
     run(f"cp -r global/i3 {home}/.config/")
+    run(f"cp -r global/nvim {home}/.config/")
+    run(f"cp -r global/btop {home}/.config/")
     run(f"cp -r themes/{theme}/* {home}/.config/")
 
     rasi_path = f"themes/{theme}/{theme}.rasi"
@@ -116,7 +130,9 @@ def shell() -> None:
 
 
 if __name__ == "__main__":
-    user_input = input("For config:1 | For shell:2 | For Pywal:3 | For Yay/AUR:4\n").strip()
+    user_input = input(
+        "For X11 Themes:1 | For Shell:2 | For Pywal:3 | For Yay/AUR:4 | For Wayland (Sway):5\n"
+    ).strip()
 
     if user_input == "1":
         config_system()
@@ -127,5 +143,7 @@ if __name__ == "__main__":
     elif user_input == "4":
         install_yay()
         aur_packages()
+    elif user_input == "5":
+        config_wayland()
     else:
         print("Please enter correct option")
