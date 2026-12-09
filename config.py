@@ -33,60 +33,6 @@ def setup_pywal() -> None:
         run(f"python3 {home}/.config/custom-scripts/download_wallpaper.py -s {subreddits}")
 
 
-def install_yay() -> None:
-    run("rm -rf /tmp/yay && git clone https://aur.archlinux.org/yay.git /tmp/yay && cd /tmp/yay && makepkg -si")
-
-
-def aur_packages() -> None:
-    run(
-        "yay -S --needed antigravity-cli brave-bin zed-bin universal-android-debloater-bin "
-        "eww-git visual-studio-code-bin"
-    )
-
-
-def install_dev_tools() -> None:
-    print("Installing Rust (rustup), uv, Bun, OpenCode, and Antigravity CLI...")
-    run("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y")
-    run("curl -LsSf https://astral.sh/uv/install.sh | sh")
-    run("curl -fsSL https://bun.sh/install | bash")
-    run("curl -fsSL https://opencode.ai/install | bash")
-    run("yay -S --needed antigravity-cli")
-    print("Dev tools done (restart shell to load PATH updates)")
-
-
-def setup_ssh_key() -> None:
-    home = os.path.expanduser("~")
-    ssh_dir = f"{home}/.ssh"
-    os.makedirs(ssh_dir, exist_ok=True)
-    os.chmod(ssh_dir, 0o700)
-
-    email = input("Enter your email for the SSH key: ").strip()
-    if not email:
-        print("Email is required.")
-        return
-
-    key_name = input("Key filename [id_ed25519]: ").strip() or "id_ed25519"
-    key_path = f"{ssh_dir}/{key_name}"
-
-    if os.path.exists(key_path):
-        overwrite = input(f"{key_path} already exists. Overwrite? [y/N]: ").strip().lower()
-        if overwrite != "y":
-            print("Aborted.")
-            return
-
-    run(f'ssh-keygen -t ed25519 -C "{email}" -f "{key_path}"')
-    run(f'eval "$(ssh-agent -s)" && ssh-add "{key_path}"')
-
-    pub_path = f"{key_path}.pub"
-    if os.path.exists(pub_path):
-        pub_key = open(pub_path).read().strip()
-        print(f"\nPublic key ({pub_path}):\n{pub_key}\n")
-        if run(f'command -v wl-copy >/dev/null && printf "%s" "{pub_key}" | wl-copy') == 0:
-            print("Copied public key to Wayland clipboard (wl-copy).")
-        elif run(f'command -v xclip >/dev/null && printf "%s" "{pub_key}" | xclip -selection clipboard') == 0:
-            print("Copied public key to X11 clipboard (xclip).")
-
-
 def config_wayland() -> None:
     theme_input = input(
         "Wayland Theme — 1:Monochrome (Default) | 2:Tokyo Night | 3:Gruvbox | 4:Catppuccin Mocha | 5:Dracula | 6:Nord | 7:Rose Pine | 8:Ayu Dark | 9:Everforest | 10:Kanagawa\n"
@@ -126,45 +72,6 @@ def config_wayland() -> None:
     print(f"Wayland (Sway - {theme}) config done")
 
 
-def config_system() -> None:
-    theme_input = input(
-        "For Catppuccin:1 | For Gruvbox:2 | For Nord:3 | For Rose Pine:4 | For Dracula:5 | For Ayu:6 | For Black & White:7 | Default is Ayu\n"
-    ).strip()
-    themes = {
-        "1": "catppuccin",
-        "2": "gruvbox",
-        "3": "nord",
-        "4": "rose_pine",
-        "5": "dracula",
-        "6": "ayu",
-        "7": "bw",
-    }
-    theme = themes.get(theme_input, "ayu")
-
-    home = os.path.expanduser("~")
-    os.makedirs(f"{home}/.local/share/fonts", exist_ok=True)
-    os.makedirs(f"{home}/.config", exist_ok=True)
-    os.makedirs(f"{home}/Pictures", exist_ok=True)
-
-    run(f"cp -r global/fonts/* {home}/.local/share/fonts/")
-    run(f"cp -r global/bspwm {home}/.config/")
-    run(f"cp -r global/flameshot {home}/.config/")
-    run(f"cp -r global/i3 {home}/.config/")
-    run(f"cp -r global/btop {home}/.config/")
-    run(f"cp -r themes/{theme}/* {home}/.config/")
-
-    rasi_path = f"themes/{theme}/{theme}.rasi"
-    if os.path.exists(rasi_path):
-        run(f"cp {rasi_path} {home}/")
-
-    wallpaper_url = WALLPAPERS.get(theme)
-    if wallpaper_url:
-        print("Please wait while we download the wallpaper")
-        run(f"git clone {wallpaper_url} {home}/Pictures/wallpapers")
-
-    print("config done")
-
-
 def shell() -> None:
     home = os.path.expanduser("~")
     zsh_or_fish = input("For zsh:1 | For fish:2\n").strip()
@@ -185,22 +92,63 @@ def shell() -> None:
             if not os.path.exists(dest):
                 run(f"git clone {url} {dest}")
 
-        print('Please run "sudo pacman -Rns fish" if not using fish')
+        print('Please run "sudo dnf remove fish" if not using fish')
         print("zsh done")
 
     elif zsh_or_fish == "2":
         os.makedirs(f"{home}/.config", exist_ok=True)
         run(f"cp -r global/fish {home}/.config/")
-        print('Please run "sudo pacman -Rns zsh" if not using zsh')
+        print('Please run "sudo dnf remove zsh" if not using zsh')
         print("fish done")
 
     else:
         print("Please enter correct option")
 
 
+def install_dev_tools() -> None:
+    print("Installing Rust (rustup), uv, Bun, and OpenCode...")
+    run("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y")
+    run("curl -LsSf https://astral.sh/uv/install.sh | sh")
+    run("curl -fsSL https://bun.sh/install | bash")
+    run("curl -fsSL https://opencode.ai/install | bash")
+    print("Antigravity CLI: see https://antigravity.google/product/antigravity-cli")
+    print("Dev tools done (restart shell to load PATH updates)")
+
+
+def setup_ssh_key() -> None:
+    home = os.path.expanduser("~")
+    ssh_dir = f"{home}/.ssh"
+    os.makedirs(ssh_dir, exist_ok=True)
+    os.chmod(ssh_dir, 0o700)
+
+    email = input("Enter your email for the SSH key: ").strip()
+    if not email:
+        print("Email is required.")
+        return
+
+    key_name = input("Key filename [id_ed25519]: ").strip() or "id_ed25519"
+    key_path = f"{ssh_dir}/{key_name}"
+
+    if os.path.exists(key_path):
+        overwrite = input(f"{key_path} already exists. Overwrite? [y/N]: ").strip().lower()
+        if overwrite != "y":
+            print("Aborted.")
+            return
+
+    run(f'ssh-keygen -t ed25519 -C "{email}" -f "{key_path}"')
+    run(f'eval "$(ssh-agent -s)" && ssh-add "{key_path}"')
+
+    pub_path = f"{key_path}.pub"
+    if os.path.exists(pub_path):
+        pub_key = open(pub_path).read().strip()
+        print(f"\nPublic key ({pub_path}):\n{pub_key}\n")
+        if run(f'command -v wl-copy >/dev/null && printf "%s" "{pub_key}" | wl-copy') == 0:
+            print("Copied public key to Wayland clipboard (wl-copy).")
+
+
 if __name__ == "__main__":
     user_input = input(
-        "1:Wayland (Sway - Main) | 2:Shell | 3:Pywal | 4:X11 Themes | 5:Yay/AUR | 6:Dev Tools (rust/uv/bun/opencode/agy) | 7:SSH Keymaker\n"
+        "1:Wayland (Sway - Main) | 2:Shell | 3:Pywal | 4:Dev Tools (rust/uv/bun/opencode/agy) | 5:SSH Keymaker\n"
     ).strip()
 
     if user_input == "1":
@@ -210,13 +158,8 @@ if __name__ == "__main__":
     elif user_input == "3":
         setup_pywal()
     elif user_input == "4":
-        config_system()
-    elif user_input == "5":
-        install_yay()
-        aur_packages()
-    elif user_input == "6":
         install_dev_tools()
-    elif user_input == "7":
+    elif user_input == "5":
         setup_ssh_key()
     else:
         print("Please enter correct option")
