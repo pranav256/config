@@ -1,11 +1,12 @@
 font=IosevkaTerm Nerd Font SemiBold 12
 layer=overlay
+anchor=top-right
 width=340
-height=160
+height=150
 text-alignment=left
 default-timeout=6000
-border-size=2
-border-radius=8
+border-size=1
+border-radius=0
 icons=1
 max-icon-size=32
 ignore-timeout=1
@@ -15,18 +16,18 @@ markup=1
 actions=1
 max-visible=5
 history=1
-background-color=#1a1b26
-border-color=#7aa2f7
-text-color=#c0caf5
+background-color=#121212
+border-color=#ffffff
+text-color=#e5e5e5
 
 [urgency=low]
-border-color=#414868
-text-color=#a9b1d6
+border-color=#3a3a3a
+text-color=#b5b5b5
 
 [urgency=critical]
-background-color=#1a1b26
-border-color=#f7768e
-text-color=#f7768e
+background-color=#121212
+border-color=#ff5555
+text-color=#ff5555
 default-timeout=0
 
 [mode=do-not-disturb]
