@@ -1,0 +1,37 @@
+* {
+  margin: 0; padding: 0; spacing: 0;
+  bg: #1e1e2e; surface: #313244; fg: #cdd6f4;
+  blue: #89b4fa; purple: #cba6f7; red: #f38ba8; border: #585b70;
+  font: "JetBrainsMono Nerd Font Propo Bold 12";
+}
+configuration { display-drun: "APPS"; display-run: "CMD"; display-window: "WIN"; }
+window {
+  width: 30%;
+  border: 2px;
+  border-radius: 12px;
+  border-color: @blue;
+  background-color: @bg;
+  location: north;
+  y-offset: 44px;
+  children: [inputbar, message, listview];
+}
+inputbar { background-color: @bg; children: [prompt, entry]; }
+prompt {
+  margin: 8px 0 8px 8px; padding: 6px 10px; text-color: @bg;
+  border-radius: 12px; background-color: @blue;
+}
+entry {
+  margin: 8px; padding: 6px 10px; text-color: @fg;
+  border: 1px; border-radius: 12px; border-color: @border; background-color: @surface;
+}
+listview {
+  lines: 8; children: [element]; margin: 0 8px 8px 8px; padding: 6px;
+  border-radius: 12px; background-color: @bg;
+}
+element { margin: 2px 0; border-radius: 12px; background-color: @bg; }
+element-text { padding: 6px 10px; text-color: @fg; background-color: transparent; }
+element-text selected { text-color: @bg; background-color: @blue; border-radius: 12px; }
+element-icon { size: 20px; padding: 6px; background-color: transparent; }
+element-icon selected { text-color: @bg; background-color: @blue; }
+message { margin: 0; expand: true; background-color: @bg; children: [textbox]; }
+textbox { expand: true; padding: 6px; background-color: @bg; text-color: @red; }

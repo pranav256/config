@@ -98,9 +98,42 @@ def create_swap() -> None:
     print("Swap memory Done")
 
 
+def configure_hibernation() -> None:
+    if not os.path.exists("/swapfile"):
+        print("No /swapfile found. Run create_swap() first.")
+        return
+
+    uuid = subprocess.check_output(["findmnt", "-no", "UUID", "/"], text=True).strip()
+    offset_out = subprocess.check_output(["filefrag", "-v", "/swapfile"], text=True).splitlines()
+    offset = offset_out[3].split()[3].rstrip(".")
+
+    with open("/etc/mkinitcpio.conf", "r") as f:
+        mkinit = f.read()
+    if "resume" not in mkinit:
+        mkinit = mkinit.replace("filesystems", "resume filesystems", 1)
+        with open("/etc/mkinitcpio.conf", "w") as f:
+            f.write(mkinit)
+        run("mkinitcpio -P")
+
+    with open("/etc/default/grub", "r") as f:
+        grub = f.read()
+    if "resume=" not in grub:
+        lines = []
+        for line in grub.splitlines():
+            if line.startswith("GRUB_CMDLINE_LINUX_DEFAULT="):
+                val = line.split("=", 1)[1].strip().strip('"')
+                line = f'GRUB_CMDLINE_LINUX_DEFAULT="{val} resume=UUID={uuid} resume_offset={offset}"'
+            lines.append(line)
+        with open("/etc/default/grub", "w") as f:
+            f.write("\n".join(lines) + "\n")
+        run("grub-mkconfig -o /boot/grub/grub.cfg")
+
+    print("Hibernation configured (reboot to activate resume)")
+
+
 if __name__ == "__main__":
     user_input = input(
-        "For Installing:1 | For Edit fstab:2 | For Create Swap:3 | For Everything:4 | For greetd:5 | For zram:6\n"
+        "For Installing:1 | For Edit fstab:2 | For Create Swap:3 | For Everything:4 | For greetd:5 | For zram:6 | For Hibernation:7\n"
     ).strip()
 
     if user_input == "1":
@@ -113,9 +146,12 @@ if __name__ == "__main__":
         install()
         edit_fstab()
         create_swap()
+        configure_hibernation()
     elif user_input == "5":
         configure_greetd()
     elif user_input == "6":
         configure_zram()
+    elif user_input == "7":
+        configure_hibernation()
     else:
         print("Wrong input")

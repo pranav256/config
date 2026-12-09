@@ -1,116 +1,37 @@
 * {
-  margin: 0;
-  padding: 0;
-  spacing: 0;
-  bg: #1a1b26;
-  surface: #24283b;
-  fg: #c0caf5;
-  blue: #7aa2f7;
-  purple: #bb9af7;
-  red: #f7768e;
-  border: #414868;
-  highlight: underline bold #7aa2f7;
+  margin: 0; padding: 0; spacing: 0;
+  bg: #121212; surface: #1e1e1e; fg: #e5e5e5;
+  blue: #ffffff; purple: #a3a3a3; red: #ff5555; border: #3a3a3a;
   font: "JetBrainsMono Nerd Font Propo Bold 12";
 }
-
-configuration {
-  display-drun: "APPS";
-  display-run: "CMD";
-  display-window: "WIN";
-}
-
+configuration { display-drun: "APPS"; display-run: "CMD"; display-window: "WIN"; }
 window {
-  width: 28%;
-  border: 2px;
-  border-radius: 12px;
+  width: 36%;
+  border: 1px;
+  border-radius: 0px;
   border-color: @blue;
   background-color: @bg;
   location: center;
+  
   children: [inputbar, message, listview];
 }
-
-inputbar {
-  background-color: @bg;
-  children: [prompt, entry];
-}
-
+inputbar { background-color: @bg; children: [prompt, entry]; }
 prompt {
-  margin: 8px 0 8px 8px;
-  padding: 6px 10px;
-  text-color: @bg;
-  border-radius: 8px;
-  background-color: @blue;
+  margin: 8px 0 8px 8px; padding: 6px 10px; text-color: @bg;
+  border-radius: 0px; background-color: @blue;
 }
-
 entry {
-  margin: 8px;
-  padding: 6px 10px;
-  text-color: @fg;
-  border: 1px;
-  border-radius: 8px;
-  border-color: @border;
-  background-color: @surface;
+  margin: 8px; padding: 6px 10px; text-color: @fg;
+  border: 1px; border-radius: 0px; border-color: @border; background-color: @surface;
 }
-
 listview {
-  lines: 8;
-  children: [element];
-  margin: 0 8px 8px 8px;
-  padding: 6px;
-  border-radius: 8px;
-  background-color: @bg;
+  lines: 8; children: [element]; margin: 0 8px 8px 8px; padding: 6px;
+  border-radius: 0px; background-color: @bg;
 }
-
-element {
-  margin: 2px 0;
-  border-radius: 8px;
-  background-color: @bg;
-}
-
-element selected active {
-  text-color: @bg;
-  background-color: @purple;
-}
-
-element-text {
-  padding: 6px 10px;
-  text-color: @fg;
-  background-color: transparent;
-}
-
-element-text selected {
-  text-color: @bg;
-  background-color: @blue;
-  border-radius: 8px;
-}
-
-element-icon {
-  size: 20px;
-  padding: 6px;
-  background-color: transparent;
-}
-
-element-icon selected {
-  text-color: @bg;
-  background-color: @blue;
-}
-
-message {
-  margin: 0;
-  expand: true;
-  background-color: @bg;
-  children: [textbox];
-}
-
-textbox {
-  expand: true;
-  padding: 6px;
-  border-color: @red;
-  background-color: @bg;
-  text-color: @red;
-}
-
-error-message {
-  expand: true;
-  text-color: @bg;
-}
+element { margin: 2px 0; border-radius: 0px; background-color: @bg; }
+element-text { padding: 6px 10px; text-color: @fg; background-color: transparent; }
+element-text selected { text-color: @bg; background-color: @blue; border-radius: 0px; }
+element-icon { size: 20px; padding: 6px; background-color: transparent; }
+element-icon selected { text-color: @bg; background-color: @blue; }
+message { margin: 0; expand: true; background-color: @bg; children: [textbox]; }
+textbox { expand: true; padding: 6px; background-color: @bg; text-color: @red; }

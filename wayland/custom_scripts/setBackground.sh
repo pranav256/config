@@ -10,8 +10,8 @@ set_background() {
 
   if [[ -n "$wall_name" && -f "$wall_name" ]]; then
     swaybg -i "$wall_name" -m fill > /dev/null 2>&1 &
-  elif [[ -f "$HOME/.config/walls/tokyo.png" ]]; then
-    swaybg -i "$HOME/.config/walls/tokyo.png" -m fill > /dev/null 2>&1 &
+  elif [[ -f "$HOME/.config/walls/monochrome.png" ]]; then
+    swaybg -i "$HOME/.config/walls/monochrome.png" -m fill > /dev/null 2>&1 &
   else
     swaybg -i "$HOME/.config/walls/wall.png" -m fill > /dev/null 2>&1 &
   fi

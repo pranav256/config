@@ -1,0 +1,155 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "spacing": 5,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
+  "modules-left": [
+    "custom/launcher",
+    "custom/theme",
+    "sway/workspaces",
+    "sway/window",
+    "tray",
+    "sway/mode"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "custom/memory",
+    "cpu",
+    "custom/cpu_temp",
+    "network",
+    "disk",
+    "backlight",
+    "pulseaudio",
+    "battery"
+  ],
+  "custom/launcher": {
+    "format": "\uf312",
+    "on-click": "rofi -show drun -disable-history -show-icons",
+    "on-click-right": "~/.config/custom_scripts/power.sh",
+    "tooltip": false
+  },
+  "custom/theme": {
+    "format": "\udb80\udfd8",
+    "on-click": "~/.config/custom_scripts/themeSwitcher.sh",
+    "tooltip": true,
+    "tooltip-format": "Switch Theme"
+  },
+  "sway/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "\udb82\udde8",
+      "2": "\udb80\ude39",
+      "3": "\uf113",
+      "4": "\uf07b",
+      "5": "\uf0e0",
+      "6": "\udb82\udf5b",
+      "7": "\udb85\udcf7",
+      "8": "\udb83\udd18",
+      "9": "\udb81\udfdd",
+      "10": "\udb81\ude80"
+    }
+  },
+  "sway/window": {
+    "format": "<span color='#2d353b' bgcolor='#d699b6'> \udb82\udcc6 </span> {app_id}",
+    "separate-outputs": true,
+    "tooltip": false
+  },
+  "sway/mode": {
+    "format": "\uf205 {}",
+    "max-length": 50
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 8
+  },
+  "disk": {
+    "format": "<span color='#2d353b' bgcolor='#e67e80'> \uf233 </span> {free}",
+    "interval": 30
+  },
+  "cpu": {
+    "format": "<span color='#2d353b' bgcolor='#dbbc7f'> \ue266 </span> {usage}%",
+    "tooltip": false,
+    "interval": 3,
+    "on-click-right": "~/.config/custom_scripts/launch_tui.sh btop"
+  },
+  "custom/cpu_temp": {
+    "exec": "~/.config/waybar/scripts/waybarTemp.sh",
+    "return-type": "json",
+    "interval": 5,
+    "format": "{}",
+    "tooltip": false
+  },
+  "backlight": {
+    "format": "<span color='#2d353b' bgcolor='#dbbc7f'> \udb81\udf8f </span> {percent}%",
+    "tooltip": false,
+    "on-click-right": "~/.config/custom_scripts/wlsunset.sh"
+  },
+  "custom/memory": {
+    "exec": "~/.config/waybar/scripts/memory_usage.sh",
+    "interval": 5,
+    "return-type": "json",
+    "format": "<span color='#2d353b' bgcolor='#83c092'> \uefc5 </span> {}"
+  },
+  "pulseaudio": {
+    "scroll-step": 1,
+    "format": "<span color='#2d353b' bgcolor='#7fbbb3'> \uf028 </span> {volume}%",
+    "format-muted": "<span color='#2d353b' bgcolor='#e67e80'> \ueee8 </span> {volume}%",
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "~/.config/custom_scripts/launch_tui.sh wiremix",
+    "tooltip": false,
+    "max-volume": 130
+  },
+  "battery": {
+    "interval": 10,
+    "states": {
+      "good": 99,
+      "warning": 30,
+      "critical": 20
+    },
+    "format-icons": [
+      "\udb80\udc8e",
+      "\udb80\udc7a",
+      "\udb80\udc7b",
+      "\udb80\udc7d",
+      "\udb80\udc7e",
+      "\udb80\udc7f",
+      "\udb80\udc80",
+      "\udb80\udc81",
+      "\udb80\udc82",
+      "\udb80\udc79"
+    ],
+    "format": "<span color='#2d353b' bgcolor='#a7c080'> {icon} </span> {capacity}%",
+    "format-critical": "<span color='#2d353b' bgcolor='#e67e80'> {icon} </span> {capacity}%!!",
+    "format-warning": "<span color='#2d353b' bgcolor='#dbbc7f'> {icon} </span> {capacity}%",
+    "format-charging": "<span color='#2d353b' bgcolor='#a7c080'> \udb80\udc85 </span> {capacity}%",
+    "tooltip": false
+  },
+  "network": {
+    "interval": 5,
+    "format": "<span color='#2d353b' bgcolor='#d699b6'> \udb85\ude16 </span> {ifname}",
+    "format-wifi": "<span color='#2d353b' bgcolor='#d699b6'> {icon} </span> {essid}",
+    "format-ethernet": "<span color='#2d353b' bgcolor='#d699b6'> \udb80\ude00 </span> {ifname}",
+    "format-disconnected": "<span color='#2d353b' bgcolor='#e67e80'> \udb82\udd2d </span> Offline",
+    "format-icons": [
+      "\udb82\udd2b",
+      "\udb82\udd1f",
+      "\udb82\udd22",
+      "\udb82\udd25",
+      "\udb82\udd28"
+    ],
+    "on-click": "~/.config/custom_scripts/connman_wifi.py",
+    "on-click-right": "connman-gtk"
+  },
+  "clock": {
+    "format": "<span color='#2d353b' bgcolor='#a7c080'> \uf073 </span> {:%a %d | %H:%M}",
+    "tooltip": false,
+    "interval": 30
+  }
+}
