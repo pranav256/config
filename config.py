@@ -39,20 +39,71 @@ def install_yay() -> None:
 
 def aur_packages() -> None:
     run(
-        "yay -S --needed brave-bin zed-bin universal-android-debloater-bin "
+        "yay -S --needed antigravity-cli brave-bin zed-bin universal-android-debloater-bin "
         "eww-git visual-studio-code-bin"
     )
 
 
+def install_dev_tools() -> None:
+    print("Installing Rust (rustup), uv, Bun, OpenCode, and Antigravity CLI...")
+    run("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y")
+    run("curl -LsSf https://astral.sh/uv/install.sh | sh")
+    run("curl -fsSL https://bun.sh/install | bash")
+    run("curl -fsSL https://opencode.ai/install | bash")
+    run("yay -S --needed antigravity-cli")
+    print("Dev tools done (restart shell to load PATH updates)")
+
+
+def setup_ssh_key() -> None:
+    home = os.path.expanduser("~")
+    ssh_dir = f"{home}/.ssh"
+    os.makedirs(ssh_dir, exist_ok=True)
+    os.chmod(ssh_dir, 0o700)
+
+    email = input("Enter your email for the SSH key: ").strip()
+    if not email:
+        print("Email is required.")
+        return
+
+    key_name = input("Key filename [id_ed25519]: ").strip() or "id_ed25519"
+    key_path = f"{ssh_dir}/{key_name}"
+
+    if os.path.exists(key_path):
+        overwrite = input(f"{key_path} already exists. Overwrite? [y/N]: ").strip().lower()
+        if overwrite != "y":
+            print("Aborted.")
+            return
+
+    run(f'ssh-keygen -t ed25519 -C "{email}" -f "{key_path}"')
+    run(f'eval "$(ssh-agent -s)" && ssh-add "{key_path}"')
+
+    pub_path = f"{key_path}.pub"
+    if os.path.exists(pub_path):
+        pub_key = open(pub_path).read().strip()
+        print(f"\nPublic key ({pub_path}):\n{pub_key}\n")
+        if run(f'command -v wl-copy >/dev/null && printf "%s" "{pub_key}" | wl-copy') == 0:
+            print("Copied public key to Wayland clipboard (wl-copy).")
+        elif run(f'command -v xclip >/dev/null && printf "%s" "{pub_key}" | xclip -selection clipboard') == 0:
+            print("Copied public key to X11 clipboard (xclip).")
+
+
 def config_wayland() -> None:
     theme_input = input(
-        "For Tokyo Night:1 | For Gruvbox:2 | Default is Tokyo Night\n"
+        "Wayland Theme — 1:Monochrome (Default) | 2:Tokyo Night | 3:Gruvbox | 4:Catppuccin Mocha | 5:Dracula | 6:Nord | 7:Rose Pine | 8:Ayu Dark | 9:Everforest | 10:Kanagawa\n"
     ).strip()
     themes = {
-        "1": "tokyo_night",
-        "2": "gruvbox",
+        "1": "monochrome",
+        "2": "tokyo_night",
+        "3": "gruvbox",
+        "4": "catppuccin_mocha",
+        "5": "dracula",
+        "6": "nord",
+        "7": "rose_pine",
+        "8": "ayu_dark",
+        "9": "everforest",
+        "10": "kanagawa",
     }
-    theme = themes.get(theme_input, "tokyo_night")
+    theme = themes.get(theme_input, "monochrome")
 
     home = os.path.expanduser("~")
     os.makedirs(f"{home}/.local/share/fonts", exist_ok=True)
@@ -62,12 +113,15 @@ def config_wayland() -> None:
     run(f"cp -r global/fonts/* {home}/.local/share/fonts/")
     for sub in ("sway", "waybar", "mako", "foot", "rofi", "wofi", "walls", "custom_scripts", "lf"):
         run(f"cp -r wayland/{sub} {home}/.config/")
-    run(f"cp -r wayland/themes/{theme}/* {home}/.config/")
+    run(f"rm -rf {home}/.config/wayland_themes && cp -r wayland/themes {home}/.config/wayland_themes")
     run(f"cp -r global/btop {home}/.config/")
+    run(f"cp -r wayland/themes/{theme}/* {home}/.config/")
 
-    wall_file = f"{home}/.config/walls/{'wall.png' if theme == 'gruvbox' else 'tokyo.png'}"
+    wall_file = f"{home}/.config/walls/{theme}.png"
     with open(f"{home}/.cache/wall.txt", "w") as f:
         f.write(wall_file)
+    with open(f"{home}/.cache/current_theme.txt", "w") as f:
+        f.write(theme)
 
     print(f"Wayland (Sway - {theme}) config done")
 
@@ -146,7 +200,7 @@ def shell() -> None:
 
 if __name__ == "__main__":
     user_input = input(
-        "For Wayland (Sway - Main):1 | For Shell:2 | For Pywal:3 | For X11 Themes:4 | For Yay/AUR:5\n"
+        "1:Wayland (Sway - Main) | 2:Shell | 3:Pywal | 4:X11 Themes | 5:Yay/AUR | 6:Dev Tools (rust/uv/bun/opencode/agy) | 7:SSH Keymaker\n"
     ).strip()
 
     if user_input == "1":
@@ -160,5 +214,9 @@ if __name__ == "__main__":
     elif user_input == "5":
         install_yay()
         aur_packages()
+    elif user_input == "6":
+        install_dev_tools()
+    elif user_input == "7":
+        setup_ssh_key()
     else:
         print("Please enter correct option")

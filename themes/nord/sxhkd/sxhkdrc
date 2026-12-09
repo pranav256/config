@@ -1,174 +1,120 @@
-# Keyboard Shortcuts
+# Uniform Keyboard Shortcuts (bspwm / sxhkd)
+
+# Apps
 super + Return
 	alacritty
-super + n
-	nemo
-super + v
-	code
 super + b
 	firefox
+super + shift + b
+	brave
+super + e
+	pcmanfm
+super + v
+	code
 super + z
 	telegram-desktop
+super + o
+	zathura
+super + p
+	blueman-manager
+super + m
+	alacritty -e wiremix
+super + Escape
+	alacritty -e btop
 
+# Launchers & Power
+super + d
+	rofi -show drun -theme nord -show-icons
+super + shift + d
+	rofi -show run -theme nord
+super + shift + e
+	$HOME/.config/custom_scripts/power.sh
+super + shift + x
+	i3lock -i $HOME/.config/walls/lock.png
+super + shift + F12
+	loginctl hibernate
 
-
-super+F1:
-	pactl set-sink-mute @DEFAULT_SINK@ toggle
-super+F2:
-	pactl set-sink-volume @DEFAULT_SINK@ -10%
-super+F3:
-	pactl set-sink-volume @DEFAULT_SINK@ +10%
-super+F4:
+# Wallpaper & Screenshots
+super + u
 	feh --randomize --bg-fill $HOME/Pictures/wallpapers*
-super+F5:
-	bluetoothctl power on && bluetoothctl  connect 11:11:22:AC:8D:70
+Print
+	flameshot full -c -p $HOME/Screenshots
+super + Print
+	flameshot gui -c -p $HOME/Screenshots
 
-
-super+shift+F12:
-	systemctl hibernate
-
-super+F7 
-	 bluetoothctl connect 11:11:22:8D:70
-super+F11 
-	 xbacklight -dec 5
-super+F12 
-	 xbacklight -inc 5
-Print 
-	flameshot gui -c -p ~/Screenshots
-super+Print
-	flameshot full -c -p ~/Screenshots
-
-
-
-XF86AudioLowerVolume
-	pactl set-sink-volume @DEFAULT_SINK@ -10%
+# Audio (@DEFAULT_SINK@)
 XF86AudioRaiseVolume
-	pactl set-sink-volume @DEFAULT_SINK@ +10%
+	pactl set-sink-volume @DEFAULT_SINK@ +5%
+XF86AudioLowerVolume
+	pactl set-sink-volume @DEFAULT_SINK@ -5%
 XF86AudioMute
 	pactl set-sink-mute @DEFAULT_SINK@ toggle
 
-XF86MonBrightnessDown
-	sudo xbacklight -dec 5
+super + F3
+	pactl set-sink-mute @DEFAULT_SINK@ toggle
+super + F4
+	pactl set-sink-volume @DEFAULT_SINK@ -5%
+super + F5
+	pactl set-sink-volume @DEFAULT_SINK@ +5%
+
+# Media
+XF86AudioPlay
+	playerctl play
+XF86AudioPause
+	playerctl pause
+XF86AudioNext
+	playerctl next
+XF86AudioPrev
+	playerctl previous
+super + alt + {Up,Down,Right,Left}
+	playerctl {play,pause,next,previous}
+
+# Brightness
 XF86MonBrightnessUp
-	sudo xbacklight -inc 5
+	brightnessctl set +5%
+XF86MonBrightnessDown
+	brightnessctl set 5%-
+super + F12
+	brightnessctl set +5%
+super + F11
+	brightnessctl set 5%-
 
+# Window management
+super + q
+	bspc node -c
+super + shift + q
+	bspc node -k
+super + shift + r
+	bspc wm -r && pkill -USR1 -x sxhkd
+super + alt + q
+	bspc quit
 
-# program launcher
-super + shift + d
-	rofi -show run -theme gruvbox-dark
-
-# program launcher (Apps)
-super + d
-	rofi -show drun -theme nord -icon-theme "oomox-gruvbox_dark" -show-icons
-
-# make sxhkd reload its configuration files:
-super + Escape
-	pkill -USR1 -x sxhkd
-super + S
-  rofi -show drun -theme nord -show-icons
-
-#
-# bspwm hotkeys
-#
-
-# quit/restart bspwm
-super + alt + {q,r}
-	bspc {quit,wm -r}
-
-# close and kill
-super + {_,shift + }q
-	bspc node -{c,k}
-
-# alternate between the tiled and monocle layout
-super + m
-	bspc desktop -l next
-
-# send the newest marked node to the newest preselected node
-super + y
-	bspc node newest.marked.local -n newest.!automatic.local
-
-# swap the current node and the biggest window
-super + g
-	bspc node -s biggest.window
-
-#
-# state/flags
-#
-
-# set the window state
-super + {t,shift + t,s,f}
-	bspc node -t {tiled,pseudo_tiled,floating,fullscreen}
-
-# set the node flags
-super + ctrl + {m,x,y,z}
-	bspc node -g {marked,locked,sticky,private}
-
-#
-# focus/swap
-#
-# focus the node in the given direction
-super + {_,shift + }{Left,Down,Up,Right}
-	bspc node -{f,s} {west,south,north,east}
-
-# focus the node for the given path jump
-super + {p,b,comma,period}
-	bspc node -f @{parent,brother,first,second}
-
-# focus the next/previous window in the current desktop
-super + {_,shift + }c
-	bspc node -f {next,prev}.local.!hidden.window
-
-# focus the next/previous desktop in the current monitor
-super + bracket{left,right}
-	bspc desktop -f {prev,next}.local
-
-# focus the last node/desktop
-super + {grave,Tab}
-	bspc {node,desktop} -f last
-
-# focus the older or newer node in the focus history
-super + {o,i}
-	bspc wm -h off; \
-	bspc node {older,newer} -f; \
-	bspc wm -h on
-
-# focus or send to the given desktop
-super + {_,shift + }{1-9,0}
-	bspc {desktop -f,node -d} '^{1-9,10}'
-
-#
-# preselect
-#
-
-# preselect the direction
-super + ctrl + {h,j,k,l}
-	bspc node -p {west,south,north,east}
-
-# preselect the ratio
-super + ctrl + {1-9}
-	bspc node -o 0.{1-9}
-
-# cancel the preselection for the focused node
+super + f
+	bspc node -t fullscreen
+super + space
+	bspc node -t ~floating
+super + t
+	bspc node -t tiled
 super + ctrl + space
-	bspc node -p cancel
+	bspc node -f last.local
 
-# cancel the preselection for the focused desktop
-super + ctrl + shift + space
-	bspc query -N -d | xargs -I id -n 1 bspc node id -p cancel
+# Focus & Move (vim + arrows)
+super + {h,j,k,l}
+	bspc node -f {west,south,north,east}
+super + {Left,Down,Up,Right}
+	bspc node -f {west,south,north,east}
 
-#
-# move/resize
-#
+super + shift + {h,j,k,l}
+	bspc node -s {west,south,north,east}
+super + shift + {Left,Down,Up,Right}
+	bspc node -s {west,south,north,east}
 
-# expand a window by moving one of its side outward
-super + alt + {h,j,k,l}
+# Resize
+super + ctrl + {h,j,k,l}
 	bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
 
-# contract a window by moving one of its side inward
-super + alt + shift + {h,j,k,l}
-	bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
-
-# move a floating window
-super + {Left,Down,Up,Right}
-	bspc node -v {-20 0,0 20,0 -20,20 0}
-
+# Workspaces
+super + {_,shift + }{1-9,0}
+	bspc {desktop -f,node -d} '^{1-9,10}'
+super + Tab
+	bspc desktop -f next.local
