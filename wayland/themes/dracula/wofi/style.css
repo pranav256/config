@@ -1,0 +1,29 @@
+* {
+  font-family: "IosevkaTerm Nerd Font", monospace;
+  border-color: transparent;
+  outline-style: none;
+}
+window {
+  border-radius: 0px;
+  border: 2px solid #bd93f9;
+  background: #282a36;
+  color: #f8f8f2;
+  padding: 12px;
+}
+#input {
+  border-radius: 0px;
+  border: 1px solid #6272a4;
+  background: #44475a;
+  color: #f8f8f2;
+  font-size: 14pt;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+#selected {
+  background: #bd93f9;
+  color: #282a36;
+  border-radius: 0px;
+}
+#text { padding: 8px 10px; font-size: 12pt; }
+#outer-box, #inner-box { background: transparent; padding: 6px; }
+#entry { margin: 2px 0; background: transparent; border-radius: 0px; }

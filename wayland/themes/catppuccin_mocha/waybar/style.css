@@ -1,0 +1,72 @@
+/* catppuccin_mocha (islands) */
+* {
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  border: none;
+  text-shadow: none;
+  transition: none;
+  box-shadow: none;
+}
+
+window#waybar {
+  color: #cdd6f4;
+  background: transparent;
+  
+  
+  
+  font-family: "IosevkaTerm Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+  font-size: 11pt;
+  font-weight: 800;
+}
+
+.modules-left, .modules-center, .modules-right {
+  background: rgba(30, 30, 46, 0.88);
+  border: 1pt solid #585b70;
+  border-radius: 12pt;
+  padding: 2pt 6pt;
+}
+
+#custom-launcher, #custom-theme, #mode, #window, #disk, #cpu,
+#custom-cpu_temp, #backlight, #custom-memory, #pulseaudio,
+#battery, #network, #clock {
+  color: #cdd6f4;
+  background: transparent; border: none; padding: 0 5pt;
+}
+
+#custom-launcher {
+  color: #1e1e2e;
+  background: #89b4fa;
+  border-radius: 12pt;
+  padding: 0 7pt;
+}
+
+#custom-theme {
+  color: #cba6f7;
+  padding: 0 6pt;
+}
+
+#workspaces button {
+  color: #bac2de;
+  background: transparent;
+  border-radius: 12pt;
+  padding: 0 5pt;
+  margin-right: 2pt;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+  color: #1e1e2e;
+  background: #89b4fa;
+}
+
+#workspaces button.urgent {
+  color: #1e1e2e;
+  background: #f38ba8;
+}
+
+#tray {
+  padding: 0 6pt;
+  background: transparent;
+  border-radius: 12pt;
+}

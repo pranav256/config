@@ -1,0 +1,67 @@
+/* dracula (underline) */
+* {
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  border: none;
+  text-shadow: none;
+  transition: none;
+  box-shadow: none;
+}
+
+window#waybar {
+  color: #f8f8f2;
+  background: #282a36;
+  border-bottom: 2pt solid #bd93f9;
+  
+  
+  font-family: "IosevkaTerm Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+  font-size: 11pt;
+  font-weight: 800;
+}
+
+.modules-left, .modules-center, .modules-right { padding: 0 4pt; }
+
+#custom-launcher, #custom-theme, #mode, #window, #disk, #cpu,
+#custom-cpu_temp, #backlight, #custom-memory, #pulseaudio,
+#battery, #network, #clock {
+  color: #f8f8f2;
+  background: transparent; border-bottom: 2pt solid #44475a; padding: 0 6pt;
+}
+
+#custom-launcher {
+  color: #282a36;
+  background: #bd93f9;
+  border-radius: 0pt;
+  padding: 0 7pt;
+}
+
+#custom-theme {
+  color: #ff79c6;
+  padding: 0 6pt;
+}
+
+#workspaces button {
+  color: #d6d6d6;
+  background: transparent;
+  border-radius: 0pt;
+  padding: 0 5pt;
+  margin-right: 2pt;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+  color: #282a36;
+  background: #bd93f9;
+}
+
+#workspaces button.urgent {
+  color: #282a36;
+  background: #ff5555;
+}
+
+#tray {
+  padding: 0 6pt;
+  background: transparent;
+  border-radius: 0pt;
+}

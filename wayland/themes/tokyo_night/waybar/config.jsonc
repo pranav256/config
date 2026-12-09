@@ -1,12 +1,14 @@
 {
   "layer": "top",
+  "position": "top",
   "height": 26,
   "spacing": 5,
   "margin-top": 6,
-  "margin-right": 8,
   "margin-left": 8,
+  "margin-right": 8,
   "modules-left": [
     "custom/launcher",
+    "custom/theme",
     "sway/workspaces",
     "sway/window",
     "tray",
@@ -26,39 +28,41 @@
     "battery"
   ],
   "custom/launcher": {
-    "format": "<span></span>",
-    "on-click": "rofi -show drun -disable-history -show-icons -theme-str 'window { width: 24%; location: northwest; margin: 10px 0 0 10px; } listview { lines: 16; }'",
+    "format": "\uf312",
+    "on-click": "rofi -show drun -disable-history -show-icons",
     "on-click-right": "~/.config/custom_scripts/power.sh",
-    "escape": true,
     "tooltip": false
+  },
+  "custom/theme": {
+    "format": "\udb80\udfd8",
+    "on-click": "~/.config/custom_scripts/themeSwitcher.sh",
+    "tooltip": true,
+    "tooltip-format": "Switch Theme"
   },
   "sway/workspaces": {
     "disable-scroll": true,
-    "active-only": false,
     "all-outputs": true,
-    "warp-on-scroll": false,
     "format": "{icon}",
     "format-icons": {
-      "1": "<span>󰧨</span>",
-      "2": "<span>󰈹</span>",
-      "3": "<span></span>",
-      "4": "<span></span>",
-      "5": "<span></span>",
-      "6": "<span>󰭛</span>",
-      "7": "<span>󱓷</span>",
-      "8": "<span>󰴘</span>",
-      "9": "<span>󰟝</span>",
-      "10": "<span>󰚀</span>"
+      "1": "\udb82\udde8",
+      "2": "\udb80\ude39",
+      "3": "\uf113",
+      "4": "\uf07b",
+      "5": "\uf0e0",
+      "6": "\udb82\udf5b",
+      "7": "\udb85\udcf7",
+      "8": "\udb83\udd18",
+      "9": "\udb81\udfdd",
+      "10": "\udb81\ude80"
     }
   },
   "sway/window": {
-    "format": "<span color='#1a1b26' bgcolor='#bb9af7'> 󰣆 </span> {app_id}",
+    "format": "<span color='#1a1b26' bgcolor='#bb9af7'> \udb82\udcc6 </span> {app_id}",
     "separate-outputs": true,
-    "icon": false,
     "tooltip": false
   },
   "sway/mode": {
-    "format": " {}",
+    "format": "\uf205 {}",
     "max-length": 50
   },
   "tray": {
@@ -66,11 +70,11 @@
     "spacing": 8
   },
   "disk": {
-    "format": "<span color='#1a1b26' bgcolor='#f7768e'>  </span> {free}",
+    "format": "<span color='#1a1b26' bgcolor='#f7768e'> \uf233 </span> {free}",
     "interval": 30
   },
   "cpu": {
-    "format": "<span color='#1a1b26' bgcolor='#e0af68'>  </span> {usage}%",
+    "format": "<span color='#1a1b26' bgcolor='#e0af68'> \ue266 </span> {usage}%",
     "tooltip": false,
     "interval": 3,
     "on-click-right": "~/.config/custom_scripts/launch_tui.sh btop"
@@ -83,7 +87,7 @@
     "tooltip": false
   },
   "backlight": {
-    "format": "<span color='#1a1b26' bgcolor='#e0af68'> 󰞏 </span> {percent}%",
+    "format": "<span color='#1a1b26' bgcolor='#e0af68'> \udb81\udf8f </span> {percent}%",
     "tooltip": false,
     "on-click-right": "~/.config/custom_scripts/wlsunset.sh"
   },
@@ -91,15 +95,12 @@
     "exec": "~/.config/waybar/scripts/memory_usage.sh",
     "interval": 5,
     "return-type": "json",
-    "format": "<span color='#1a1b26' bgcolor='#7dcfff'>  </span> {}"
+    "format": "<span color='#1a1b26' bgcolor='#7dcfff'> \uefc5 </span> {}"
   },
   "pulseaudio": {
     "scroll-step": 1,
-    "format": "<span color='#1a1b26' bgcolor='#7aa2f7'>  </span> {volume}%",
-    "format-muted": "<span color='#1a1b26' bgcolor='#f7768e'>  </span> {volume}%",
-    "format-bluetooth": "<span color='#1a1b26' bgcolor='#7aa2f7'> 󰂰 </span> {volume}%",
-    "format-bluetooth-muted": "<span color='#1a1b26' bgcolor='#f7768e'> 󰂲 </span> {volume}%",
-    "format-source": "{volume}% ",
+    "format": "<span color='#1a1b26' bgcolor='#7aa2f7'> \uf028 </span> {volume}%",
+    "format-muted": "<span color='#1a1b26' bgcolor='#f7768e'> \ueee8 </span> {volume}%",
     "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "on-click-right": "~/.config/custom_scripts/launch_tui.sh wiremix",
     "tooltip": false,
@@ -112,37 +113,42 @@
       "warning": 30,
       "critical": 20
     },
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "format-icons": [
+      "\udb80\udc8e",
+      "\udb80\udc7a",
+      "\udb80\udc7b",
+      "\udb80\udc7d",
+      "\udb80\udc7e",
+      "\udb80\udc7f",
+      "\udb80\udc80",
+      "\udb80\udc81",
+      "\udb80\udc82",
+      "\udb80\udc79"
+    ],
     "format": "<span color='#1a1b26' bgcolor='#9ece6a'> {icon} </span> {capacity}%",
     "format-critical": "<span color='#1a1b26' bgcolor='#f7768e'> {icon} </span> {capacity}%!!",
     "format-warning": "<span color='#1a1b26' bgcolor='#e0af68'> {icon} </span> {capacity}%",
-    "format-full": "<span color='#1a1b26' bgcolor='#9ece6a'> {icon} </span> {capacity}%",
-    "format-charging": "<span color='#1a1b26' bgcolor='#9ece6a'> 󰂅 </span> {capacity}%",
-    "format-charging-warning": "<span color='#1a1b26' bgcolor='#e0af68'> 󰢝 </span> {capacity}%",
-    "format-charging-critical": "<span color='#1a1b26' bgcolor='#f7768e'> 󰢜 </span> {capacity}%",
-    "format-plugged": "<span color='#1a1b26' bgcolor='#9ece6a'> 󰂅 </span> {capacity}%",
-    "format-alt": "<span color='#1a1b26' bgcolor='#9ece6a'> 󱧥 </span> {time}",
+    "format-charging": "<span color='#1a1b26' bgcolor='#9ece6a'> \udb80\udc85 </span> {capacity}%",
     "tooltip": false
   },
   "network": {
     "interval": 5,
-    "format": "<span color='#1a1b26' bgcolor='#bb9af7'> 󱘖 </span> {ifname}",
+    "format": "<span color='#1a1b26' bgcolor='#bb9af7'> \udb85\ude16 </span> {ifname}",
     "format-wifi": "<span color='#1a1b26' bgcolor='#bb9af7'> {icon} </span> {essid}",
-    "format-ethernet": "<span color='#1a1b26' bgcolor='#bb9af7'> 󰈀 </span> {ifname}",
-    "format-disconnected": "<span color='#1a1b26' bgcolor='#f7768e'> 󰤭 </span> Offline",
-    "format-icons": ["󰤫", "󰤟", "󰤢", "󰤥", "󰤨"],
-    "tooltip": true,
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)\nIP: {ipaddr}/{cidr}\nDown: {bandwidthDownBits}  Up: {bandwidthUpBits}\n\nLeft-click: WiFi Manager\nRight-click: ConnMan GUI",
-    "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\nDown: {bandwidthDownBits}  Up: {bandwidthUpBits}\n\nLeft-click: WiFi Manager\nRight-click: ConnMan GUI",
-    "tooltip-format-disconnected": "Disconnected\n\nLeft-click: WiFi Manager\nRight-click: ConnMan GUI",
-    "states": {
-      "normal": 25
-    },
+    "format-ethernet": "<span color='#1a1b26' bgcolor='#bb9af7'> \udb80\ude00 </span> {ifname}",
+    "format-disconnected": "<span color='#1a1b26' bgcolor='#f7768e'> \udb82\udd2d </span> Offline",
+    "format-icons": [
+      "\udb82\udd2b",
+      "\udb82\udd1f",
+      "\udb82\udd22",
+      "\udb82\udd25",
+      "\udb82\udd28"
+    ],
     "on-click": "~/.config/custom_scripts/connman_wifi.py",
     "on-click-right": "connman-gtk"
   },
   "clock": {
-    "format": "<span color='#1a1b26' bgcolor='#9ece6a'>  </span> {:%a %d | %H:%M}",
+    "format": "<span color='#1a1b26' bgcolor='#9ece6a'> \uf073 </span> {:%a %d | %H:%M}",
     "tooltip": false,
     "interval": 30
   }
