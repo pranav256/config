@@ -1,18 +1,4 @@
-/* ===== TOKYO NIGHT COLORS ===== */
-@define-color bg #1a1b26;
-@define-color surface #24283b;
-@define-color fg #c0caf5;
-@define-color black #1a1b26;
-
-@define-color blue #7aa2f7;
-@define-color cyan #7dcfff;
-@define-color purple #bb9af7;
-@define-color green #9ece6a;
-@define-color red #f7768e;
-@define-color yellow #e0af68;
-@define-color gray #565f89;
-
-/* ===== GLOBAL ===== */
+/* monochrome (brutalist) */
 * {
   padding: 0;
   margin: 0;
@@ -23,169 +9,59 @@
   box-shadow: none;
 }
 
-.modules-left,
-.modules-center,
-.modules-right {
-  padding: 0 3pt;
-}
-
 window#waybar {
-  color: @fg;
-  background: transparent;
+  color: #e5e5e5;
+  background: #080808;
+  
+  border-bottom: 1pt solid #e5e5e5;
+  
   font-family: "IosevkaTerm Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
   font-size: 11pt;
   font-weight: 800;
 }
 
-/* ===== COMMON MODULE STYLE ===== */
-#custom-launcher,
-#mode,
-#submap,
-#window,
-#disk,
-#cpu,
-#custom-cpu_temp,
-#custom-cpu_temp.critical,
-#backlight,
-#custom-memory,
-#pulseaudio,
-#pulseaudio.muted,
-#battery,
-#battery.critical,
-#battery.warning,
-#network,
-#clock {
-  color: @fg;
-  background: @bg;
-  border: 2pt solid @bg;
-  border-radius: 6pt;
-  padding-right: 5pt;
+.modules-left, .modules-center, .modules-right { padding: 0 2pt; }
+
+#custom-launcher, #custom-theme, #mode, #window, #disk, #cpu,
+#custom-cpu_temp, #backlight, #custom-memory, #pulseaudio,
+#battery, #network, #clock {
+  color: #e5e5e5;
+  background: #121212; border: 1pt solid #3a3a3a; padding: 0 5pt;
 }
 
-/* ===== LAUNCHER ===== */
 #custom-launcher {
-  color: @black;
-  background: @blue;
-  border-color: @blue;
+  color: #121212;
+  background: #ffffff;
+  border-radius: 0pt;
   padding: 0 7pt;
 }
 
-/* ===== WORKSPACES ===== */
-#workspaces {
-  margin: 0;
+#custom-theme {
+  color: #a3a3a3;
+  padding: 0 6pt;
 }
 
 #workspaces button {
-  color: @fg;
-  background: @bg;
-  border: 2pt solid @bg;
-  border-radius: 6pt;
-  padding: 0 4pt;
-  margin-right: 3pt;
-  min-width: 15pt;
-}
-
-#workspaces button:last-child {
-  margin-right: 0;
-}
-
-#workspaces button:hover {
-  color: @black;
-  background: @purple;
-  border-color: @purple;
+  color: #b5b5b5;
+  background: #121212;
+  border-radius: 0pt;
+  padding: 0 5pt;
+  margin-right: 2pt;
 }
 
 #workspaces button.focused,
 #workspaces button.active {
-  color: @black;
-  background: @blue;
-  border-color: @blue;
-}
-
-#workspaces button.visible {
-  color: @black;
-  background: @green;
-  border-color: @green;
+  color: #121212;
+  background: #ffffff;
 }
 
 #workspaces button.urgent {
-  color: @black;
-  background: @red;
-  border-color: @red;
-}
-
-/* ===== MODULE COLORS ===== */
-#window {
-  color: @purple;
+  color: #121212;
+  background: #ff5555;
 }
 
 #tray {
   padding: 0 6pt;
-  background: @bg;
-  border-radius: 6pt;
-}
-
-#disk {
-  color: @red;
-}
-
-#cpu {
-  color: @yellow;
-}
-
-#custom-cpu_temp {
-  color: @yellow;
-}
-
-#custom-cpu_temp.critical {
-  color: @red;
-}
-
-#custom-cpu_temp.unknown {
-  color: @gray;
-}
-
-#backlight {
-  color: @yellow;
-}
-
-#custom-memory {
-  color: @cyan;
-}
-
-#pulseaudio {
-  color: @blue;
-}
-
-#pulseaudio.muted {
-  color: @red;
-}
-
-#battery {
-  color: @green;
-}
-
-#battery.critical {
-  color: @red;
-}
-
-#battery.warning {
-  color: @yellow;
-}
-
-#clock {
-  color: @green;
-}
-
-#network {
-  color: @purple;
-}
-
-/* ===== MODE ===== */
-#submap,
-#mode {
-  color: @black;
-  background: @blue;
-  border-color: @blue;
-  padding: 0 5pt;
+  background: #121212;
+  border-radius: 0pt;
 }

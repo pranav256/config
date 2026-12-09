@@ -9,6 +9,7 @@ Lightweight **Wayland (Sway - Tokyo Night)** main desktop setup inspired by [Syn
 | `artix-linux` *(default)* | Artix Linux | `runit` | `pacman` + `yay` + Chaotic-AUR |
 | `arch-linux` | Arch Linux | `systemd` | `pacman` + `yay` |
 | `void-linux` | Void Linux | `runit` | `xbps` |
+| `fedora-sway` | Fedora Sway | `systemd` | `dnf` + COPR + RPM Fusion |
 
 ---
 
@@ -32,6 +33,8 @@ Lightweight **Wayland (Sway - Tokyo Night)** main desktop setup inspired by [Syn
    - `3`: Set up `pywal` dynamic theming + `fastfetch` + Brave/Alacritty theme generators
    - `4`: Install X11 themes (`bspwm` / `i3` / `polybar` / `alacritty` / `rofi`)
    - `5`: Install `yay` and AUR packages *(Artix / Arch)* or Python deps *(Void)*
+   - `6`: Install Dev Tools (`rust`, `uv`, `bun`, `opencode`, `antigravity-cli`)
+   - `7`: SSH Keymaker (`ed25519` + `ssh-agent` + clipboard copy)
 
 ---
 

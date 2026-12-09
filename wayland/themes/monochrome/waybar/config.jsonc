@@ -1,0 +1,155 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 24,
+  "spacing": 5,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "modules-left": [
+    "custom/launcher",
+    "custom/theme",
+    "sway/workspaces",
+    "sway/window",
+    "tray",
+    "sway/mode"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "custom/memory",
+    "cpu",
+    "custom/cpu_temp",
+    "network",
+    "disk",
+    "backlight",
+    "pulseaudio",
+    "battery"
+  ],
+  "custom/launcher": {
+    "format": "[APPS]",
+    "on-click": "rofi -show drun -disable-history -show-icons",
+    "on-click-right": "~/.config/custom_scripts/power.sh",
+    "tooltip": false
+  },
+  "custom/theme": {
+    "format": "[THEME]",
+    "on-click": "~/.config/custom_scripts/themeSwitcher.sh",
+    "tooltip": true,
+    "tooltip-format": "Switch Theme"
+  },
+  "sway/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10"
+    }
+  },
+  "sway/window": {
+    "format": "[\udb82\udcc6 {app_id}]",
+    "separate-outputs": true,
+    "tooltip": false
+  },
+  "sway/mode": {
+    "format": "\uf205 {}",
+    "max-length": 50
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 8
+  },
+  "disk": {
+    "format": "[\uf233 {free}]",
+    "interval": 30
+  },
+  "cpu": {
+    "format": "[\ue266 {usage}%]",
+    "tooltip": false,
+    "interval": 3,
+    "on-click-right": "~/.config/custom_scripts/launch_tui.sh btop"
+  },
+  "custom/cpu_temp": {
+    "exec": "~/.config/waybar/scripts/waybarTemp.sh",
+    "return-type": "json",
+    "interval": 5,
+    "format": "{}",
+    "tooltip": false
+  },
+  "backlight": {
+    "format": "[\udb81\udf8f {percent}%]",
+    "tooltip": false,
+    "on-click-right": "~/.config/custom_scripts/wlsunset.sh"
+  },
+  "custom/memory": {
+    "exec": "~/.config/waybar/scripts/memory_usage.sh",
+    "interval": 5,
+    "return-type": "json",
+    "format": "[\uefc5 {}]"
+  },
+  "pulseaudio": {
+    "scroll-step": 1,
+    "format": "[\uf028 {volume}%]",
+    "format-muted": "[\ueee8 {volume}%]",
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "~/.config/custom_scripts/launch_tui.sh wiremix",
+    "tooltip": false,
+    "max-volume": 130
+  },
+  "battery": {
+    "interval": 10,
+    "states": {
+      "good": 99,
+      "warning": 30,
+      "critical": 20
+    },
+    "format-icons": [
+      "\udb80\udc8e",
+      "\udb80\udc7a",
+      "\udb80\udc7b",
+      "\udb80\udc7d",
+      "\udb80\udc7e",
+      "\udb80\udc7f",
+      "\udb80\udc80",
+      "\udb80\udc81",
+      "\udb80\udc82",
+      "\udb80\udc79"
+    ],
+    "format": "[{icon} {capacity}%]",
+    "format-critical": "[{icon} {capacity}%!!]",
+    "format-warning": "[{icon} {capacity}%]",
+    "format-charging": "[\udb80\udc85 {capacity}%]",
+    "tooltip": false
+  },
+  "network": {
+    "interval": 5,
+    "format": "[\udb85\ude16 {ifname}]",
+    "format-wifi": "[{icon} {essid}]",
+    "format-ethernet": "[\udb80\ude00 {ifname}]",
+    "format-disconnected": "[\udb82\udd2d Offline]",
+    "format-icons": [
+      "\udb82\udd2b",
+      "\udb82\udd1f",
+      "\udb82\udd22",
+      "\udb82\udd25",
+      "\udb82\udd28"
+    ],
+    "on-click": "~/.config/custom_scripts/connman_wifi.py",
+    "on-click-right": "connman-gtk"
+  },
+  "clock": {
+    "format": "[\uf073 {:%a %d | %H:%M}]",
+    "tooltip": false,
+    "interval": 30
+  }
+}
