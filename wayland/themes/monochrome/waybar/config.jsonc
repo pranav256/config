@@ -83,7 +83,7 @@
     "exec": "~/.config/waybar/scripts/waybarTemp.sh",
     "return-type": "json",
     "interval": 5,
-    "format": "{}",
+    "format": "[\udb83\udd08 {}]",
     "tooltip": false
   },
   "backlight": {

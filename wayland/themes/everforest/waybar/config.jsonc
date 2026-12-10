@@ -83,7 +83,7 @@
     "exec": "~/.config/waybar/scripts/waybarTemp.sh",
     "return-type": "json",
     "interval": 5,
-    "format": "{}",
+    "format": "<span color='#2d353b' bgcolor='#dbbc7f'> \udb83\udd08 </span> {}",
     "tooltip": false
   },
   "backlight": {
