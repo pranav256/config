@@ -9,20 +9,25 @@
   "modules-left": [
     "custom/launcher",
     "sway/workspaces",
-    "sway/mode"
+    "sway/mode",
+    "sway/window"
   ],
   "modules-center": [
     "clock"
   ],
   "modules-right": [
+    "tray",
     "custom/memory",
     "cpu",
-    "pulseaudio",
+    "custom/cpu_temp",
     "network",
+    "disk",
+    "backlight",
+    "pulseaudio",
     "battery"
   ],
   "custom/launcher": {
-    "format": "\uf312",
+    "format": "\uf00a SYS",
     "on-click": "rofi -show drun -disable-history -show-icons",
     "on-click-right": "~/.config/custom_scripts/power.sh",
     "tooltip": false
@@ -44,22 +49,26 @@
     },
     "format": "{icon}",
     "format-icons": {
-      "1": "\udb82\udde8",
-      "2": "\udb80\ude39",
-      "3": "\uf113",
-      "4": "\uf07b",
-      "5": "\uf0e0",
-      "6": "\udb82\udf5b",
-      "7": "\udb85\udcf7",
-      "8": "\udb83\udd18",
-      "9": "\udb81\udfdd",
-      "10": "\udb81\ude80"
+      "1": "01",
+      "2": "02",
+      "3": "03",
+      "4": "04",
+      "5": "05",
+      "6": "06",
+      "7": "07",
+      "8": "08",
+      "9": "09",
+      "10": "10"
     }
   },
   "sway/window": {
-    "format": "<span color='#ebbcba'>\udb82\udcc6</span> {app_id}",
+    "format": "// {app_id}",
     "separate-outputs": true,
-    "tooltip": false
+    "tooltip": false,
+    "max-length": 24,
+    "rewrite": {
+      "// $": "// IDLE"
+    }
   },
   "sway/mode": {
     "format": "\uf205 {}",
@@ -83,7 +92,7 @@
     "exec": "~/.config/waybar/scripts/waybarTemp.sh",
     "return-type": "json",
     "interval": 5,
-    "format": "<span color='#f6c177'>\udb83\udd08</span> {}",
+    "format": "\uf2c9 {}",
     "tooltip": false
   },
   "backlight": {
@@ -145,11 +154,13 @@
       "\udb82\udd28"
     ],
     "on-click": "~/.config/custom_scripts/connman_wifi.py",
-    "on-click-right": "connman-gtk"
+    "on-click-right": "connman-gtk",
+    "max-length": 18
   },
   "clock": {
-    "format": "<span color='#31748f'>\uf073</span> {:%a %d | %H:%M}",
-    "tooltip": false,
-    "interval": 30
+    "format": "\uf017 {:%d %b \u00b7 %H:%M}",
+    "tooltip": true,
+    "interval": 30,
+    "tooltip-format": "<tt>{calendar}</tt>"
   }
 }
