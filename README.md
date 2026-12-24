@@ -40,10 +40,10 @@ Lightweight **Wayland (Sway - Obsidian HUD)** main desktop setup inspired by [Sy
 
 ## Wayland Main Stack (Obsidian HUD & Low Idle RAM)
 
-- **Display Manager**: `greetd` + `tuigreet` (Obsidian black + cyan theme across all four OS branches, launches `dbus-run-session sway`)
-- **Compositor**: `sway` (`swaybg`, `swayidle`, `swaylock`, `xdg-desktop-portal-wlr`) — void-black `#000000` + ice-cyan `#00e5ff` 1px borders, `6px`/`4px` gaps, `$mod+Alt+1..0` window moves, `$mod+Shift+t` theme switcher
+- **Display Manager**: `greetd` + `tuigreet` (Iron Man black, crimson & gold theme across all four OS branches, launches `dbus-run-session sway`)
+- **Compositor**: `sway` (`swaybg`, `swayidle`, `swaylock`, `xdg-desktop-portal-wlr`) — void-black `#000000` + Stark crimson `#ff2a38` / gold `#ffbe3b` 1px borders, `6px`/`4px` gaps, `$mod+Alt+1..0` window moves, `$mod+Shift+t` theme switcher
 - **Bar & Notifications**: `waybar` (full-width `#000000` telemetry strip, 10 persistent workspaces `01`–`10`, no theme button, tuned 3–30s polling intervals), `mako`
-- **Terminal & Launcher**: `foot --server` + `footclient` (5,000-line scrollback, `alpha=0.92`, beam cyan cursor), `rofi`, `wofi`, `rofimoji`
+- **Terminal & Launcher**: `foot --server` + `footclient` (5,000-line scrollback, `alpha=0.92`, beam crimson cursor), `rofi`, `wofi`, `rofimoji`
 - **Audio & Brightness**: `pipewire`, `pamixer`, `wiremix` (TUI), `brightnessctl`
 - **Utilities**: `satty` (screenshots), `wl-clipboard`, `wlsunset`, `nwg-look`, `btop` (braille telemetry graphs), `fastfetch`, `lf`, `zramen`
 
@@ -51,8 +51,8 @@ All 10 Wayland themes share uniform `IosevkaTerm Nerd Font Propo` typography, `1
 
 ## X11 & Pywal Parity
 
-- **i3** ([`global/i3/config`](global/i3/config)), **bspwm/sxhkd** (`global/bspwm`, `themes/*/sxhkd`, `pywal/`), and **btop** (`global/btop`, `pywal/btop`) mirror Sway's Obsidian HUD defaults: 10 workspaces (`01`–`10`), `Super+Alt+1..0` window moves, `1px` `#00e5ff` focused borders, `6px`/`4px` gaps, `#000000` `i3lock`, and braille `btop` graphs.
-- **Default X11 theme (`bw`)**: obsidian `#000000` + `#00e5ff` Polybar (`height = 28`), Alacritty (`opacity = 0.92`, beam cyan cursor), and Rofi (`bw.rasi`).
+- **i3** ([`global/i3/config`](global/i3/config)), **bspwm/sxhkd** (`global/bspwm`, `themes/*/sxhkd`, `pywal/`), and **btop** (`global/btop`, `pywal/btop`) mirror Sway's Obsidian HUD defaults: 10 workspaces (`01`–`10`), `Super+Alt+1..0` window moves, `1px` `#ff2a38` focused borders, `6px`/`4px` gaps, `#000000` `i3lock`, and braille `btop` graphs.
+- **Default X11 theme (`bw`)**: Iron Man obsidian `#000000` + `#ff2a38` crimson / `#ffbe3b` gold Polybar (`height = 28`), Alacritty (`opacity = 0.92`, beam crimson cursor), and Rofi (`bw.rasi`).
 
 ---
 

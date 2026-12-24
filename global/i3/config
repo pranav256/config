@@ -10,11 +10,11 @@ gaps outer 4
 floating_modifier $mod
 
 # class                 border   bground   text     indicator  child_border
-client.focused          #00e5ff  #05070a   #e6eef7  #00e5ff    #00e5ff
-client.focused_inactive #1a222c  #05070a   #647080  #1a222c    #1a222c
-client.unfocused        #12171e  #000000   #4b5563  #12171e    #12171e
-client.urgent           #ff2a55  #1a0409   #ff2a55  #ff2a55    #ff2a55
-client.placeholder      #1a222c  #000000   #647080  #1a222c    #1a222c
+client.focused          #ff2a38  #070405   #f2eaea  #ffbe3b    #ff2a38
+client.focused_inactive #241618  #070405   #6a5d60  #241618    #241618
+client.unfocused        #181112  #000000   #594d50  #181112    #181112
+client.urgent           #ffbe3b  #1f1604   #ffbe3b  #ffbe3b    #ffbe3b
+client.placeholder      #241618  #000000   #6a5d60  #241618    #241618
 client.background       #000000
 
 # Autostart

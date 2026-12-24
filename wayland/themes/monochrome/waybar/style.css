@@ -1,4 +1,4 @@
-/* Obsidian HUD — void black + ice-cyan optical signal */
+/* Obsidian HUD — Iron Man void black, crimson & gold */
 * {
   padding: 0;
   margin: 0;
@@ -11,105 +11,105 @@
 }
 
 window#waybar {
-  color: #b8c4d4;
+  color: #e6dfe0;
   background: #000000;
-  border-bottom: 1px solid #182029;
+  border-bottom: 1px solid #241618;
   font-family: "IosevkaTerm Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
   font-size: 10.5pt;
   font-weight: 700;
 }
 
 tooltip {
-  background: #05070a;
-  border: 1px solid #00e5ff;
-  color: #e6eef7;
+  background: #070405;
+  border: 1px solid #ff2a38;
+  color: #f2eaea;
 }
 
 tooltip label {
   padding: 6px 8px;
-  color: #e6eef7;
+  color: #f2eaea;
 }
 
 /* Launcher anchor */
 #custom-launcher {
-  color: #00e5ff;
-  background: #051318;
-  border-right: 1px solid #00e5ff;
-  border-bottom: 2px solid #00e5ff;
+  color: #ff2a38;
+  background: #180507;
+  border-right: 1px solid #ff2a38;
+  border-bottom: 2px solid #ff2a38;
   padding: 0 11px;
   font-weight: 800;
 }
 
 #custom-launcher:hover {
   color: #000000;
-  background: #00e5ff;
+  background: #ff2a38;
 }
 
 /* 10 persistent workspaces */
 #workspaces {
   background: #000000;
-  border-right: 1px solid #182029;
+  border-right: 1px solid #241618;
 }
 
 #workspaces button {
-  color: #c8d3e0;
+  color: #e6dfe0;
   background: #000000;
   padding: 0 6px;
-  border-right: 1px solid #0d1218;
-  border-bottom: 2px solid #2b3542;
+  border-right: 1px solid #140b0c;
+  border-bottom: 2px solid #3d282b;
 }
 
 #workspaces button.empty {
-  color: #596575;
+  color: #6a5d60;
   border-bottom: 2px solid transparent;
 }
 
 #workspaces button:hover {
-  color: #f2f5f8;
-  background: #080c12;
-  border-bottom: 2px solid #475569;
+  color: #faf4f5;
+  background: #120708;
+  border-bottom: 2px solid #6b3b40;
 }
 
 #workspaces button.focused,
 #workspaces button.active {
-  color: #00e5ff;
-  background: #05161c;
-  border-bottom: 2px solid #00e5ff;
+  color: #ff2a38;
+  background: #180507;
+  border-bottom: 2px solid #ff2a38;
   font-weight: 800;
 }
 
 #workspaces button.urgent {
-  color: #ff2a55;
-  background: #1a0409;
-  border-bottom: 2px solid #ff2a55;
+  color: #000000;
+  background: #ffbe3b;
+  border-bottom: 2px solid #ffbe3b;
 }
 
 /* Sway mode & active window readout */
 #mode {
   color: #000000;
-  background: #00e5ff;
+  background: #ff2a38;
   padding: 0 10px;
   font-weight: 800;
 }
 
 #window {
-  color: #7d8b9c;
+  color: #9e8d90;
   background: transparent;
   padding: 0 12px;
   font-weight: 600;
 }
 
 window#waybar.empty #window {
-  color: #46515e;
+  color: #594d50;
 }
 
 /* Center clock HUD readout */
 #clock {
-  color: #f2f5f8;
-  background: #05070a;
-  border-left: 1px solid #182029;
-  border-right: 1px solid #182029;
-  border-bottom: 2px solid #00e5ff;
+  color: #faf4f5;
+  background: #070405;
+  border-left: 1px solid #241618;
+  border-right: 1px solid #241618;
+  border-bottom: 2px solid #ff2a38;
   padding: 0 12px;
   font-weight: 800;
 }
@@ -124,9 +124,9 @@ window#waybar.empty #window {
 #backlight,
 #pulseaudio,
 #battery {
-  color: #b8c4d4;
-  background: #05070a;
-  border-left: 1px solid #141a22;
+  color: #e6dfe0;
+  background: #070405;
+  border-left: 1px solid #1a0f11;
   padding: 0 8px;
 }
 
@@ -141,37 +141,37 @@ window#waybar.empty #window {
 #network:hover,
 #backlight:hover,
 #pulseaudio:hover {
-  color: #f2f5f8;
-  background: #0a1017;
+  color: #faf4f5;
+  background: #14080a;
 }
 
 /* Semantic telemetry states */
 #custom-cpu_temp.critical {
-  color: #ff2a55;
-  background: #1a0409;
-  border-bottom: 2px solid #ff2a55;
+  color: #000000;
+  background: #ff2a38;
+  border-bottom: 2px solid #ffbe3b;
 }
 
 #battery.charging {
-  color: #00e5ff;
-  border-bottom: 2px solid #00e5ff;
+  color: #ffbe3b;
+  border-bottom: 2px solid #ffbe3b;
 }
 
 #battery.warning:not(.charging) {
-  color: #ffaa00;
-  border-bottom: 2px solid #ffaa00;
+  color: #ffbe3b;
+  border-bottom: 2px solid #ffbe3b;
 }
 
 #battery.critical:not(.charging) {
-  color: #ff2a55;
-  background: #1a0409;
-  border-bottom: 2px solid #ff2a55;
+  color: #000000;
+  background: #ff2a38;
+  border-bottom: 2px solid #ffbe3b;
 }
 
 #network.disconnected {
-  color: #ff2a55;
+  color: #ff2a38;
 }
 
 #pulseaudio.muted {
-  color: #596575;
+  color: #6a5d60;
 }

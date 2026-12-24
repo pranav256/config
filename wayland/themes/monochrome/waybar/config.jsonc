@@ -165,10 +165,10 @@
     "calendar": {
       "mode": "month",
       "format": {
-        "months": "<span color='#00e5ff'><b>{}</b></span>",
-        "weekdays": "<span color='#647080'>{}</span>",
-        "days": "<span color='#b8c4d4'>{}</span>",
-        "today": "<span color='#000000' background='#00e5ff'><b> {} </b></span>"
+        "months": "<span color='#ff2a38'><b>{}</b></span>",
+        "weekdays": "<span color='#6a5d60'>{}</span>",
+        "days": "<span color='#e6dfe0'>{}</span>",
+        "today": "<span color='#000000' background='#ff2a38'><b> {} </b></span>"
       }
     }
   }
