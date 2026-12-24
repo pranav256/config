@@ -1,6 +1,6 @@
 # Dotfiles & System Setup
 
-Lightweight **Wayland (Sway - Tokyo Night)** main desktop setup inspired by [Syndrizzle/hotfiles](https://github.com/Syndrizzle/hotfiles), tuned for **low idle RAM** alongside fallback **X11 (`bspwm` / `i3`)** and **Pywal** setups across three distribution branches.
+Lightweight **Wayland (Sway - Obsidian HUD)** main desktop setup inspired by [Syndrizzle/hotfiles](https://github.com/Syndrizzle/hotfiles), tuned for **low idle RAM** alongside **10 selectable Wayland themes**, fallback **X11 (`bspwm` / `i3`)**, and **Pywal** setups across four distribution branches.
 
 ## Branches
 
@@ -28,7 +28,7 @@ Lightweight **Wayland (Sway - Tokyo Night)** main desktop setup inspired by [Syn
    ```bash
    python3 config.py
    ```
-   - `1`: **Wayland (Sway - Main)** — choose **Tokyo Night** (`1`, default) or **Gruvbox** (`2`) (`sway`, `waybar`, `mako`, `foot`, `wofi`, `rofi`, `lf`, `custom_scripts`, `walls`, `btop`)
+   - `1`: **Wayland (Sway - Main)** — choose from 10 themes (**Monochrome / Obsidian HUD** default, plus Tokyo Night, Gruvbox, Catppuccin Mocha, Dracula, Nord, Rose Pine, Ayu Dark, Everforest, Kanagawa)
    - `2`: Configure shell (`zsh` with Oh My Zsh + plugins, or `fish`)
    - `3`: Set up `pywal` dynamic theming + `fastfetch` + Brave/Alacritty theme generators
    - `4`: Install X11 themes (`bspwm` / `i3` / `polybar` / `alacritty` / `rofi`)
@@ -38,13 +38,13 @@ Lightweight **Wayland (Sway - Tokyo Night)** main desktop setup inspired by [Syn
 
 ---
 
-## Wayland Main Stack (Tokyo Night & Low Idle RAM)
+## Wayland Main Stack (Obsidian HUD & Low Idle RAM)
 
-- **Compositor**: `sway` (`swaybg`, `swayidle`, `swaylock`, `xdg-desktop-portal-wlr`)
-- **Bar & Notifications**: `waybar` (floating Tokyo Night pills, tuned 3–30s polling intervals), `mako`
-- **Terminal & Launcher**: `foot --server` + `footclient` (5,000-line scrollback), `rofi`, `wofi`, `rofimoji`
+- **Compositor**: `sway` (`swaybg`, `swayidle`, `swaylock`, `xdg-desktop-portal-wlr`) — void-black `#000000` + ice-cyan `#00e5ff` 1px borders, `6px`/`4px` gaps, `$mod+Alt+1..0` window moves, `$mod+Shift+t` theme switcher
+- **Bar & Notifications**: `waybar` (full-width `#000000` telemetry strip, 10 persistent workspaces `01`–`10`, no theme button, tuned 3–30s polling intervals), `mako`
+- **Terminal & Launcher**: `foot --server` + `footclient` (5,000-line scrollback, `alpha=0.92`, beam cyan cursor), `rofi`, `wofi`, `rofimoji`
 - **Audio & Brightness**: `pipewire`, `pamixer`, `wiremix` (TUI), `brightnessctl`
-- **Utilities**: `satty` (screenshots), `wl-clipboard`, `wlsunset`, `nwg-look`, `btop`, `fastfetch`, `lf`, `zramen`
+- **Utilities**: `satty` (screenshots), `wl-clipboard`, `wlsunset`, `nwg-look`, `btop` (braille telemetry graphs), `fastfetch`, `lf`, `zramen`
 
 ---
 

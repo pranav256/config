@@ -1,59 +1,61 @@
 * {
-  margin : 0;
-  padding : 0;
-  spacing : 0;
-  dark : #222222;
-  red : #ea6962;
-  red-alt : #ca3433;
-  yellow : #d8a657;
-  green : #a9a665;
-  cream : #d4be98;
-  transparent : #00000000;
-  font : "JetBrainsMono Nerd Font Propo ExtraBold 22";
-  text-color : @dark;
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+  bg: #000000;
+  surface: #05080c;
+  sel-bg: #05161c;
+  fg: #dce6f2;
+  cyan: #00e5ff;
+  border: #1a222c;
+  transparent: #00000000;
+  font: "IosevkaTerm Nerd Font Propo ExtraBold 15";
+  text-color: @fg;
 }
 
 window {
-  width : 53%;
-  location : center;
-  children : [listview];
-  padding : 0;
-  background-color : @transparent;
-  border-color : @transparent;
+  width: 68%;
+  location: center;
+  children: [listview];
+  padding: 0px;
+  background-color: @bg;
+  border: 1px;
+  border-color: @cyan;
 }
 
 listview {
-  lines : 1;
-  columns : 5;
-  margin : 0;
-  padding : 5;
-  background-color : @green;
-  border : 8;
-  border-color : @dark;
-  cycle : false;
+  lines: 1;
+  columns: 6;
+  margin: 0px;
+  padding: 10px;
+  spacing: 8px;
+  background-color: @bg;
+  cycle: true;
 }
 
 element {
-  background-color : @dark;
-  padding : 3;
-  border : 4;
-  border-color : @dark;
-  margin : 4 4;
+  background-color: @surface;
+  border: 1px;
+  border-color: @border;
+  padding: 0px;
+  margin: 0px;
+}
+
+element selected {
+  background-color: @sel-bg;
+  border-color: @cyan;
 }
 
 element-text {
-  text-color : @dark;
-  padding : 8 0;
-  margin : 0;
-  background-color : @yellow;
-  vertical-align : 0.5;
-  horizontal-align : 0.5;
-  border-color : @dark;
+  text-color: @fg;
+  padding: 18px 8px;
+  margin: 0px;
+  background-color: transparent;
+  vertical-align: 0.5;
+  horizontal-align: 0.5;
 }
 
 element-text selected {
-  border-color : @dark;
-  margin : 0;
-  background-color : @red;
+  text-color: @cyan;
+  background-color: transparent;
 }
-
