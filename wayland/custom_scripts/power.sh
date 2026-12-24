@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
 
-# Detect whether we're running on Xorg or Wayland
-if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
-    lock="swaylock -i ~/.config/walls/lock.png"
-    lock_bg="swaylock -f -i ~/.config/walls/lock.png"
-else
-    lock="i3lock -i ~/.config/walls/lock.png"
-    lock_bg="i3lock -i ~/.config/walls/lock.png"
-fi
+swaylock_opts=(-c 000000 -i ~/.config/walls/lock.png -s fill --font "IosevkaTerm Nerd Font Propo" --indicator-radius 84 --indicator-thickness 3 --inside-color 05070ad8 --inside-clear-color 05070ad8 --inside-ver-color 05161cd8 --inside-wrong-color 1a0409d8 --ring-color 1c2633 --ring-clear-color 00e5ff --ring-ver-color 00e5ff --ring-wrong-color ff2a55 --key-hl-color 00e5ff --bs-hl-color ff2a55 --line-color 00000000 --line-clear-color 00000000 --line-ver-color 00000000 --line-wrong-color 00000000 --separator-color 00000000 --text-color e6eef7 --text-clear-color 00e5ff --text-ver-color 00e5ff --text-wrong-color ff2a55 --indicator-idle-visible -F)
 
-suspend="$lock_bg && loginctl suspend"
-hibernate="$lock_bg && loginctl hibernate"
+run_lock() {
+    if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
+        swaylock "${swaylock_opts[@]}"
+    else
+        i3lock -i ~/.config/walls/lock.png
+    fi
+}
+
+run_lock_bg() {
+    if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
+        swaylock -f "${swaylock_opts[@]}"
+    else
+        i3lock -i ~/.config/walls/lock.png
+    fi
+}
 
 # Session logout
 if [ "$XDG_CURRENT_DESKTOP" = "i3" ]; then
@@ -37,9 +43,9 @@ options=(
 chosen=$(printf '%s\n' "${options[@]}" | rofi -dmenu -i -theme-str '@import "~/.config/rofi/themes/powermenu.rasi"')
 
 case "$chosen" in
-    "LOCK") eval "$lock" ;;
-    "SUSPEND") eval "$suspend" ;;
-    "HIBERNATE") eval "$hibernate" ;;
+    "LOCK") run_lock ;;
+    "SUSPEND") run_lock_bg && loginctl suspend ;;
+    "HIBERNATE") run_lock_bg && loginctl hibernate ;;
     "LOG-OUT") eval "$logout" ;;
     "RESTART") loginctl reboot ;;
     "POWER-OFF") loginctl poweroff ;;
