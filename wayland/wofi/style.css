@@ -1,29 +1,51 @@
 * {
-  font-family: "IosevkaTerm Nerd Font", monospace;
+  font-family: "IosevkaTerm Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
   border-color: transparent;
   outline-style: none;
+  border-radius: 0px;
 }
+
 window {
   border-radius: 0px;
-  border: 1px solid #ffffff;
-  background: #121212;
-  color: #e5e5e5;
-  padding: 12px;
+  border: 1px solid #00e5ff;
+  background: #000000;
+  color: #dce6f2;
+  padding: 10px;
 }
+
 #input {
   border-radius: 0px;
-  border: 1px solid #3a3a3a;
-  background: #1e1e1e;
-  color: #e5e5e5;
-  font-size: 14pt;
+  border: 1px solid #1a222c;
+  background: #05080c;
+  color: #e6eef7;
+  font-size: 12pt;
   padding: 8px 12px;
   margin-bottom: 8px;
 }
-#selected {
-  background: #ffffff;
-  color: #121212;
-  border-radius: 0px;
+
+#input:focus {
+  border: 1px solid #00e5ff;
 }
-#text { padding: 8px 10px; font-size: 12pt; }
-#outer-box, #inner-box { background: transparent; padding: 6px; }
-#entry { margin: 2px 0; background: transparent; border-radius: 0px; }
+
+#selected {
+  background: #05161c;
+  color: #00e5ff;
+  border-left: 2px solid #00e5ff;
+}
+
+#text {
+  padding: 7px 10px;
+  font-size: 11pt;
+}
+
+#outer-box,
+#inner-box {
+  background: transparent;
+  padding: 4px;
+}
+
+#entry {
+  margin: 2px 0;
+  background: transparent;
+  border-left: 2px solid transparent;
+}

@@ -27,7 +27,7 @@ window#waybar {
   padding: 2pt 6pt;
 }
 
-#custom-launcher, #custom-theme, #mode, #window, #disk, #cpu,
+#custom-launcher, #mode, #window, #disk, #cpu,
 #custom-cpu_temp, #backlight, #custom-memory, #pulseaudio,
 #battery, #network, #clock {
   color: #cdd6f4;
@@ -41,10 +41,6 @@ window#waybar {
   padding: 0 7pt;
 }
 
-#custom-theme {
-  color: #cba6f7;
-  padding: 0 6pt;
-}
 
 #workspaces button {
   color: #bac2de;
