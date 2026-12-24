@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-swaylock_opts=(-c 000000 -i ~/.config/walls/lock.png -s fill --font "IosevkaTerm Nerd Font Propo" --indicator-radius 84 --indicator-thickness 3 --inside-color 05070ad8 --inside-clear-color 05070ad8 --inside-ver-color 05161cd8 --inside-wrong-color 1a0409d8 --ring-color 1c2633 --ring-clear-color 00e5ff --ring-ver-color 00e5ff --ring-wrong-color ff2a55 --key-hl-color 00e5ff --bs-hl-color ff2a55 --line-color 00000000 --line-clear-color 00000000 --line-ver-color 00000000 --line-wrong-color 00000000 --separator-color 00000000 --text-color e6eef7 --text-clear-color 00e5ff --text-ver-color 00e5ff --text-wrong-color ff2a55 --indicator-idle-visible -F)
+swaylock_opts=(-c 000000 -i ~/.config/walls/lock.png -s fill --font "IosevkaTerm Nerd Font Propo" --indicator-radius 84 --indicator-thickness 3 --inside-color 070405d8 --inside-clear-color 070405d8 --inside-ver-color 1f1604d8 --inside-wrong-color 1c0407d8 --ring-color 2a1a1d --ring-clear-color ff2a38 --ring-ver-color ffbe3b --ring-wrong-color ff0022 --key-hl-color ff2a38 --bs-hl-color ffbe3b --line-color 00000000 --line-clear-color 00000000 --line-ver-color 00000000 --line-wrong-color 00000000 --separator-color 00000000 --text-color f2eaea --text-clear-color ff2a38 --text-ver-color ffbe3b --text-wrong-color ff0022 --indicator-idle-visible -F)
 
 run_lock() {
     if [ "$XDG_SESSION_TYPE" = "wayland" ]; then

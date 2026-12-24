@@ -18,20 +18,20 @@ markup=1
 actions=1
 max-visible=5
 history=1
-background-color=#05070ae6
-border-color=#00e5ff
-text-color=#dce6f2
-progress-color=over #051c24
+background-color=#070405e6
+border-color=#ff2a38
+text-color=#f0e8e9
+progress-color=over #24080b
 
 [urgency=low]
-background-color=#05070ad8
-border-color=#242f3d
-text-color=#7d8b9c
+background-color=#070405d8
+border-color=#362225
+text-color=#9e8d90
 
 [urgency=critical]
-background-color=#120307f0
-border-color=#ff2a55
-text-color=#ff5577
+background-color=#1c0407f0
+border-color=#ffbe3b
+text-color=#ffbe3b
 default-timeout=0
 
 [mode=do-not-disturb]
