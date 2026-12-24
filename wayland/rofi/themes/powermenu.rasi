@@ -3,11 +3,11 @@
   padding: 0;
   spacing: 0;
   bg: #000000;
-  surface: #05080c;
-  sel-bg: #05161c;
-  fg: #dce6f2;
-  cyan: #00e5ff;
-  border: #1a222c;
+  surface: #070405;
+  sel-bg: #180507;
+  fg: #f0e8e9;
+  accent: #ff2a38;
+  border: #241618;
   transparent: #00000000;
   font: "IosevkaTerm Nerd Font Propo ExtraBold 15";
   text-color: @fg;
@@ -20,7 +20,7 @@ window {
   padding: 0px;
   background-color: @bg;
   border: 1px;
-  border-color: @cyan;
+  border-color: @accent;
 }
 
 listview {
@@ -43,7 +43,7 @@ element {
 
 element selected {
   background-color: @sel-bg;
-  border-color: @cyan;
+  border-color: @accent;
 }
 
 element-text {
@@ -56,6 +56,6 @@ element-text {
 }
 
 element-text selected {
-  text-color: @cyan;
+  text-color: @accent;
   background-color: transparent;
 }

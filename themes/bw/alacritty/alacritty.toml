@@ -27,40 +27,40 @@ style = "ExtraBold Italic"
 
 [colors.primary]
 background = "#000000"
-foreground = "#dce6f2"
-bright_foreground = "#f2f5f8"
+foreground = "#f0e8e9"
+bright_foreground = "#faf4f5"
 
 [colors.cursor]
 text = "#000000"
-cursor = "#00e5ff"
+cursor = "#ff2a38"
 
 [colors.vi_mode_cursor]
 text = "#000000"
-cursor = "#00e5ff"
+cursor = "#ff2a38"
 
 [colors.selection]
 text = "#000000"
-background = "#00e5ff"
+background = "#ff2a38"
 
 [colors.normal]
-black = "#0a0d12"
-red = "#ff2a55"
-green = "#00e5a0"
-yellow = "#ffaa00"
-blue = "#00d8ff"
-magenta = "#98a6ff"
-cyan = "#00f0ff"
-white = "#b8c4d4"
+black = "#0d0708"
+red = "#ff2a38"
+green = "#39e5a6"
+yellow = "#ffbe3b"
+blue = "#ff5c66"
+magenta = "#d98a6c"
+cyan = "#ffd166"
+white = "#d8ccce"
 
 [colors.bright]
-black = "#3a4656"
-red = "#ff5577"
-green = "#33f5ba"
-yellow = "#ffc44d"
-blue = "#4de5ff"
-magenta = "#b8c2ff"
-cyan = "#66f6ff"
-white = "#f2f5f8"
+black = "#4a3639"
+red = "#ff5560"
+green = "#66f2be"
+yellow = "#ffd166"
+blue = "#ff858d"
+magenta = "#f0a88b"
+cyan = "#ffe08c"
+white = "#faf4f5"
 
 [scrolling]
 history = 5000

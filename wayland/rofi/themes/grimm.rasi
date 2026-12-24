@@ -3,13 +3,13 @@
   padding: 0;
   spacing: 0;
   bg: #000000;
-  surface: #05080c;
-  sel-bg: #05161c;
-  fg: #dce6f2;
-  muted: #647080;
-  cyan: #00e5ff;
-  red: #ff2a55;
-  border: #1a222c;
+  surface: #070405;
+  sel-bg: #180507;
+  fg: #f0e8e9;
+  muted: #6a5d60;
+  accent: #ff2a38;
+  gold: #ffbe3b;
+  border: #241618;
   font: "IosevkaTerm Nerd Font Propo Bold 12";
 }
 
@@ -23,7 +23,7 @@ window {
   width: 38%;
   border: 1px;
   border-radius: 0px;
-  border-color: @cyan;
+  border-color: @accent;
   background-color: @bg;
   location: center;
   children: [inputbar, message, listview];
@@ -41,7 +41,7 @@ prompt {
   padding: 7px 12px;
   text-color: @bg;
   border-radius: 0px;
-  background-color: @cyan;
+  background-color: @accent;
 }
 
 entry {
@@ -76,7 +76,7 @@ element {
 
 element selected {
   background-color: @sel-bg;
-  border-color: @cyan;
+  border-color: @accent;
 }
 
 element-text {
@@ -86,7 +86,7 @@ element-text {
 }
 
 element-text selected {
-  text-color: @cyan;
+  text-color: @accent;
   background-color: transparent;
 }
 
@@ -107,5 +107,5 @@ textbox {
   expand: true;
   padding: 8px 10px;
   background-color: @surface;
-  text-color: @red;
+  text-color: @gold;
 }

@@ -7,30 +7,30 @@
 
 window {
   border-radius: 0px;
-  border: 1px solid #00e5ff;
+  border: 1px solid #ff2a38;
   background: #000000;
-  color: #dce6f2;
+  color: #f0e8e9;
   padding: 10px;
 }
 
 #input {
   border-radius: 0px;
-  border: 1px solid #1a222c;
-  background: #05080c;
-  color: #e6eef7;
+  border: 1px solid #241618;
+  background: #070405;
+  color: #faf4f5;
   font-size: 12pt;
   padding: 8px 12px;
   margin-bottom: 8px;
 }
 
 #input:focus {
-  border: 1px solid #00e5ff;
+  border: 1px solid #ff2a38;
 }
 
 #selected {
-  background: #05161c;
-  color: #00e5ff;
-  border-left: 2px solid #00e5ff;
+  background: #180507;
+  color: #ff2a38;
+  border-left: 2px solid #ff2a38;
 }
 
 #text {
