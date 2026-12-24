@@ -1,0 +1,111 @@
+* {
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+  bg: #000000;
+  surface: #05080c;
+  sel-bg: #05161c;
+  fg: #dce6f2;
+  muted: #647080;
+  cyan: #00e5ff;
+  red: #ff2a55;
+  border: #1a222c;
+  font: "IosevkaTerm Nerd Font Propo Bold 12";
+}
+
+configuration {
+  display-drun: "SYS";
+  display-run: "CMD";
+  display-window: "WIN";
+}
+
+window {
+  width: 38%;
+  border: 1px;
+  border-radius: 0px;
+  border-color: @cyan;
+  background-color: @bg;
+  location: center;
+  children: [inputbar, message, listview];
+}
+
+inputbar {
+  background-color: @bg;
+  border: 0px 0px 1px 0px;
+  border-color: @border;
+  children: [prompt, entry];
+}
+
+prompt {
+  margin: 8px 0px 8px 8px;
+  padding: 7px 12px;
+  text-color: @bg;
+  border-radius: 0px;
+  background-color: @cyan;
+}
+
+entry {
+  margin: 8px;
+  padding: 7px 12px;
+  text-color: @fg;
+  placeholder: "Search…";
+  placeholder-color: @muted;
+  border: 1px;
+  border-radius: 0px;
+  border-color: @border;
+  background-color: @surface;
+}
+
+listview {
+  lines: 8;
+  children: [element];
+  margin: 6px 8px 8px 8px;
+  padding: 2px 0px;
+  border-radius: 0px;
+  background-color: @bg;
+}
+
+element {
+  margin: 2px 0px;
+  padding: 2px 6px;
+  border: 0px 0px 0px 2px;
+  border-color: transparent;
+  border-radius: 0px;
+  background-color: @bg;
+}
+
+element selected {
+  background-color: @sel-bg;
+  border-color: @cyan;
+}
+
+element-text {
+  padding: 6px 8px;
+  text-color: @fg;
+  background-color: transparent;
+}
+
+element-text selected {
+  text-color: @cyan;
+  background-color: transparent;
+}
+
+element-icon {
+  size: 20px;
+  padding: 4px 6px 4px 2px;
+  background-color: transparent;
+}
+
+message {
+  margin: 0px;
+  expand: true;
+  background-color: @surface;
+  children: [textbox];
+}
+
+textbox {
+  expand: true;
+  padding: 8px 10px;
+  background-color: @surface;
+  text-color: @red;
+}
