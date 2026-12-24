@@ -62,7 +62,7 @@ def configure_greetd() -> None:
             '[terminal]\n'
             'vt = 2\n\n'
             '[default_session]\n'
-            'command = "tuigreet --time --remember --cmd \'dbus-run-session sway\'"\n'
+            'command = "tuigreet --time --remember --theme \'border=cyan;text=white;prompt=cyan;time=white;action=cyan;button=cyan;container=black;input=white\' --cmd \'dbus-run-session sway\'"\n'
             'user = "greeter"\n'
         )
     print("greetd configured")

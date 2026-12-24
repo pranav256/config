@@ -24,13 +24,13 @@ super + Escape
 
 # Launchers & Power
 super + d
-	rofi -show drun -show-icons
+	rofi -show drun -theme bw -show-icons
 super + shift + d
-	rofi -show run
+	rofi -show run -theme bw
 super + shift + e
 	$HOME/.config/custom_scripts/power.sh
 super + shift + x
-	i3lock -i $HOME/.config/walls/lock.png
+	i3lock -c 000000 -i $HOME/.config/walls/lock.png
 super + shift + F12
 	loginctl hibernate
 
@@ -114,7 +114,7 @@ super + ctrl + {h,j,k,l}
 	bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
 
 # Workspaces
-super + {_,shift + }{1-9,0}
+super + {_,alt + }{1-9,0}
 	bspc {desktop -f,node -d} '^{1-9,10}'
 super + Tab
 	bspc desktop -f next.local
