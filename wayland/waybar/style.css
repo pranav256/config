@@ -1,67 +1,177 @@
-/* monochrome (brutalist) */
+/* Obsidian HUD — void black + ice-cyan optical signal */
 * {
   padding: 0;
   margin: 0;
   min-height: 0;
   border: none;
+  border-radius: 0;
   text-shadow: none;
   transition: none;
   box-shadow: none;
 }
 
 window#waybar {
-  color: #e5e5e5;
-  background: #080808;
-  
-  border-bottom: 1pt solid #e5e5e5;
-  
+  color: #b8c4d4;
+  background: #000000;
+  border-bottom: 1px solid #182029;
   font-family: "IosevkaTerm Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
-  font-size: 11pt;
+  font-size: 10.5pt;
+  font-weight: 700;
+}
+
+tooltip {
+  background: #05070a;
+  border: 1px solid #00e5ff;
+  color: #e6eef7;
+}
+
+tooltip label {
+  padding: 6px 8px;
+  color: #e6eef7;
+}
+
+/* Launcher anchor */
+#custom-launcher {
+  color: #00e5ff;
+  background: #051318;
+  border-right: 1px solid #00e5ff;
+  border-bottom: 2px solid #00e5ff;
+  padding: 0 11px;
   font-weight: 800;
 }
 
-.modules-left, .modules-center, .modules-right { padding: 0 2pt; }
-
-#custom-launcher, #custom-theme, #mode, #window, #disk, #cpu,
-#custom-cpu_temp, #backlight, #custom-memory, #pulseaudio,
-#battery, #network, #clock {
-  color: #e5e5e5;
-  background: #121212; border: 1pt solid #3a3a3a; padding: 0 5pt;
+#custom-launcher:hover {
+  color: #000000;
+  background: #00e5ff;
 }
 
-#custom-launcher {
-  color: #121212;
-  background: #ffffff;
-  border-radius: 0pt;
-  padding: 0 7pt;
-}
-
-#custom-theme {
-  color: #a3a3a3;
-  padding: 0 6pt;
+/* 10 persistent workspaces */
+#workspaces {
+  background: #000000;
+  border-right: 1px solid #182029;
 }
 
 #workspaces button {
-  color: #b5b5b5;
-  background: #121212;
-  border-radius: 0pt;
-  padding: 0 5pt;
-  margin-right: 2pt;
+  color: #c8d3e0;
+  background: #000000;
+  padding: 0 6px;
+  border-right: 1px solid #0d1218;
+  border-bottom: 2px solid #2b3542;
+}
+
+#workspaces button.empty {
+  color: #596575;
+  border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+  color: #f2f5f8;
+  background: #080c12;
+  border-bottom: 2px solid #475569;
 }
 
 #workspaces button.focused,
 #workspaces button.active {
-  color: #121212;
-  background: #ffffff;
+  color: #00e5ff;
+  background: #05161c;
+  border-bottom: 2px solid #00e5ff;
+  font-weight: 800;
 }
 
 #workspaces button.urgent {
-  color: #121212;
-  background: #ff5555;
+  color: #ff2a55;
+  background: #1a0409;
+  border-bottom: 2px solid #ff2a55;
+}
+
+/* Sway mode & active window readout */
+#mode {
+  color: #000000;
+  background: #00e5ff;
+  padding: 0 10px;
+  font-weight: 800;
+}
+
+#window {
+  color: #7d8b9c;
+  background: transparent;
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+window#waybar.empty #window {
+  color: #46515e;
+}
+
+/* Center clock HUD readout */
+#clock {
+  color: #f2f5f8;
+  background: #05070a;
+  border-left: 1px solid #182029;
+  border-right: 1px solid #182029;
+  border-bottom: 2px solid #00e5ff;
+  padding: 0 12px;
+  font-weight: 800;
+}
+
+/* Right telemetry deck */
+#tray,
+#custom-memory,
+#cpu,
+#custom-cpu_temp,
+#network,
+#disk,
+#backlight,
+#pulseaudio,
+#battery {
+  color: #b8c4d4;
+  background: #05070a;
+  border-left: 1px solid #141a22;
+  padding: 0 8px;
 }
 
 #tray {
-  padding: 0 6pt;
-  background: #121212;
-  border-radius: 0pt;
+  padding: 0 10px;
+  background: #000000;
+  border-left: none;
+}
+
+#cpu:hover,
+#custom-memory:hover,
+#network:hover,
+#backlight:hover,
+#pulseaudio:hover {
+  color: #f2f5f8;
+  background: #0a1017;
+}
+
+/* Semantic telemetry states */
+#custom-cpu_temp.critical {
+  color: #ff2a55;
+  background: #1a0409;
+  border-bottom: 2px solid #ff2a55;
+}
+
+#battery.charging {
+  color: #00e5ff;
+  border-bottom: 2px solid #00e5ff;
+}
+
+#battery.warning:not(.charging) {
+  color: #ffaa00;
+  border-bottom: 2px solid #ffaa00;
+}
+
+#battery.critical:not(.charging) {
+  color: #ff2a55;
+  background: #1a0409;
+  border-bottom: 2px solid #ff2a55;
+}
+
+#network.disconnected {
+  color: #ff2a55;
+}
+
+#pulseaudio.muted {
+  color: #596575;
 }
