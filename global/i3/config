@@ -1,16 +1,27 @@
 set $mod Mod4
 
-font pango:JetBrainsMono Nerd Font 9
-for_window [class="^.*"] border pixel 2
-gaps inner 8
+title_align center
+font pango:IosevkaTerm Nerd Font Propo ExtraBold 9
+for_window [class="^.*"] border pixel 1
+default_border pixel 1
+default_floating_border pixel 1
+gaps inner 6
 gaps outer 4
 floating_modifier $mod
+
+# class                 border   bground   text     indicator  child_border
+client.focused          #00e5ff  #05070a   #e6eef7  #00e5ff    #00e5ff
+client.focused_inactive #1a222c  #05070a   #647080  #1a222c    #1a222c
+client.unfocused        #12171e  #000000   #4b5563  #12171e    #12171e
+client.urgent           #ff2a55  #1a0409   #ff2a55  #ff2a55    #ff2a55
+client.placeholder      #1a222c  #000000   #647080  #1a222c    #1a222c
+client.background       #000000
 
 # Autostart
 exec_always --no-startup-id bash $HOME/.config/polybar/launch.sh
 exec_always --no-startup-id feh --randomize --bg-fill $HOME/Pictures/wallpapers/*
 exec_always --no-startup-id python3 $HOME/.config/i3/alternating_layouts.py
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -i $HOME/.config/walls/lock.png --nofork
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -c 000000 -i $HOME/.config/walls/lock.png --nofork
 
 # Apps
 bindsym $mod+Return exec alacritty
@@ -28,8 +39,8 @@ bindsym $mod+Escape exec alacritty -e btop
 bindsym $mod+d exec --no-startup-id rofi -show drun -show-icons
 bindsym $mod+Shift+d exec --no-startup-id rofi -show run
 bindsym $mod+Shift+e exec --no-startup-id $HOME/.config/custom_scripts/power.sh
-bindsym $mod+Shift+x exec --no-startup-id i3lock -i $HOME/.config/walls/lock.png
-bindsym $mod+Shift+F12 exec --no-startup-id sh -c 'i3lock -i $HOME/.config/walls/lock.png && loginctl hibernate'
+bindsym $mod+Shift+x exec --no-startup-id i3lock -c 000000 -i $HOME/.config/walls/lock.png
+bindsym $mod+Shift+F12 exec --no-startup-id sh -c 'i3lock -c 000000 -i $HOME/.config/walls/lock.png && loginctl hibernate'
 
 # Screenshots
 bindsym Print exec --no-startup-id flameshot full -c -p $HOME/Screenshots

@@ -63,6 +63,19 @@ def config_wayland() -> None:
     run(f"cp -r global/btop {home}/.config/")
     run(f"cp -r wayland/themes/{theme}/* {home}/.config/")
 
+    qt6ct_conf = f"{home}/.config/qt6ct/qt6ct.conf"
+    if os.path.exists(qt6ct_conf):
+        with open(qt6ct_conf, "r", encoding="utf-8") as f:
+            txt = f.read()
+        lines = [
+            f"color_scheme_path={home}/.config/qt6ct/colors/theme.conf"
+            if line.startswith("color_scheme_path=")
+            else line
+            for line in txt.splitlines()
+        ]
+        with open(qt6ct_conf, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
     wall_file = f"{home}/.config/walls/{theme}.png"
     with open(f"{home}/.cache/wall.txt", "w") as f:
         f.write(wall_file)

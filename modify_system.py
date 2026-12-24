@@ -18,7 +18,7 @@ def install() -> None:
     run(
         "dnf install -y --skip-unavailable "
         # Wayland / Sway
-        "sway swaybg swayidle swaylock waybar mako wofi rofi-wayland "
+        "sway swaybg swayidle swaylock waybar mako wofi rofi-wayland greetd tuigreet "
         "grim slurp satty wl-clipboard wlsunset brightnessctl "
         "xdg-desktop-portal-wlr nwg-look foot "
         # Audio (PipeWire)
@@ -32,8 +32,22 @@ def install() -> None:
         # Fonts & Icons
         "papirus-icon-theme jetbrains-mono-fonts-all google-noto-sans-fonts google-noto-emoji-fonts"
     )
-    run("systemctl enable --now bluetooth tlp")
+    configure_greetd()
+    run("systemctl enable --now bluetooth tlp greetd")
     print("Programs done")
+
+
+def configure_greetd() -> None:
+    os.makedirs("/etc/greetd", exist_ok=True)
+    with open("/etc/greetd/config.toml", "w") as f:
+        f.write(
+            '[terminal]\n'
+            'vt = 2\n\n'
+            '[default_session]\n'
+            'command = "tuigreet --time --remember --theme \'border=cyan;text=white;prompt=cyan;time=white;action=cyan;button=cyan;container=black;input=white\' --cmd \'dbus-run-session sway\'"\n'
+            'user = "greeter"\n'
+        )
+    print("greetd configured")
 
 
 def edit_fstab() -> None:
@@ -92,7 +106,7 @@ def configure_hibernation() -> None:
 
 if __name__ == "__main__":
     user_input = input(
-        "For Installing:1 | For Edit fstab:2 | For Create Swap:3 | For Everything:4 | For Hibernation:5\n"
+        "For Installing:1 | For Edit fstab:2 | For Create Swap:3 | For Everything:4 | For greetd:5 | For Hibernation:6\n"
     ).strip()
 
     if user_input == "1":
@@ -107,6 +121,8 @@ if __name__ == "__main__":
         create_swap()
         configure_hibernation()
     elif user_input == "5":
+        configure_greetd()
+    elif user_input == "6":
         configure_hibernation()
     else:
         print("Wrong input")
